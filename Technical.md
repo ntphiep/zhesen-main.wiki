@@ -1,0 +1,203 @@
+# Technical
+
+Cập nhật 2026-09-19, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
+thuẫn thì code đúng.
+
+## Stack
+
+| Thành phần | Version | Ghi chú |
+| --- | --- | --- |
+| Next.js | 16.3.5 | App Router, Server Component mặc định |
+| React | 19.3.0 | |
+| TypeScript | 5.9.3 | `strict`, không dùng `any` |
+| Tailwind CSS | 4.3.1 | Cấu hình nằm trong `app/globals.css`, không có `tailwind.config.js` |
+| Zod | 4.6.2 | Mọi dữ liệu từ Supabase đi qua `.parse()` |
+| ts-fsrs | 5.4.2 | Thuật toán lên lịch ôn tập |
+| @supabase/ssr | 0.12.7 | Client cho server và cho browser tách riêng |
+| Vitest | 4.1.9 | 90 file test, 654 test |
+| ESLint | 9.39.4 | |
+
+Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase Postgres ở
+`ap-northeast-2` Seoul, gói Free.
+
+## Kiến trúc
+
+```mermaid
+graph TB
+  subgraph Browser
+    SB["SearchBox<br/>client component"]
+    WL["Wordlist, Practice<br/>client component"]
+  end
+  subgraph "Vercel icn1 Seoul"
+    RSC["Server Component<br/>app/**/page.tsx"]
+    API["Route Handler<br/>/dictionary/search<br/>/api/ai"]
+    PX["proxy.ts<br/>chỉ match route đọc session"]
+    UC["unstable_cache<br/>tag 'lex', 3600s"]
+  end
+  subgraph "Supabase ap-northeast-2 Seoul"
+    PG[("Postgres<br/>schema lex + public")]
+    AUTH["GoTrue auth"]
+  end
+  CDN["Vercel CDN<br/>full route cache"]
+
+  SB --> API
+  WL --> PX
+  RSC --> UC
+  API --> UC
+  UC --> PG
+  PX --> AUTH
+  RSC --> CDN
+  CDN --> SB
+```
+
+Ranh giới quan trọng: `lib/dictionary/` và `lib/grammar/` chỉ đọc, dùng anon client và được
+cache. `lib/wordlist/` và `lib/auth/` ghi theo từng người dùng, không bao giờ được cache.
+
+## Luồng tra cứu
+
+```mermaid
+sequenceDiagram
+  participant U as Người dùng
+  participant S as SearchBox
+  participant R as /dictionary/search
+  participant C as unstable_cache
+  participant P as Postgres
+
+  U->>S: gõ từ
+  S->>R: GET ?q=...
+  R->>R: rate limit theo IP
+  R->>C: cachedSearch(q)
+  alt cache hit
+    C-->>R: kết quả đã lưu
+  else cache miss
+    C->>P: lex.search + lex.search_vi chạy song song
+    P-->>C: tối đa 24 dòng mỗi ngôn ngữ
+  end
+  R-->>S: JSON, Cache-Control cho browser<br/>CDN-Cache-Control cho CDN
+  S-->>U: hiển thị
+```
+
+Hai chiều tra chạy song song trong `searchBothDirections` (`lib/dictionary/search.ts:95`).
+Header cache đặt riêng cho browser và cho CDN, vì `s-maxage` không nói gì với browser.
+
+## Luồng lưu từ và ôn tập
+
+```mermaid
+graph LR
+  A["Bấm lưu từ"] --> B["ensureSession<br/>lib/supabase/session.ts"]
+  B -->|"chưa có account"| C["tạo anonymous user"]
+  B --> D["insert public.user_words"]
+  E["Làm xong một practice mode"] --> F["gradeForMode<br/>lib/practice/grading.ts"]
+  F --> G["gradeWordById<br/>lib/wordlist/review.ts"]
+  G --> H["ts-fsrs tính lịch mới"]
+  H --> I["update cột fsrs_* trên user_words"]
+```
+
+Account ẩn danh chỉ tạo ở lần ghi đầu tiên, không tạo ở middleware. Tra cứu không cần
+account. Cả sáu practice mode đều phải ghi vào lịch FSRS; riêng speaking không bao giờ báo
+fail, vì speech recognition nhận nhầm do tiếng ồn hoặc microphone sẽ xoá tiến độ thật.
+
+## Database
+
+```mermaid
+erDiagram
+  languages ||--o{ entries : "lang"
+  entries ||--o{ senses : "entry_id"
+  entries ||--o{ pronunciations : "entry_id"
+  entries ||--o{ examples : "entry_id"
+  entries ||--o{ inflections : "entry_id"
+  entries ||--o{ lex_relations : "entry_id"
+  senses ||--o{ examples : "sense_id"
+  sources ||--o{ entries : "source_id"
+  entries ||--o{ user_words : "entry_id"
+  auth_users ||--o{ user_words : "user_id"
+  auth_users ||--|| profiles : "id"
+  auth_users ||--o{ review_log : "user_id"
+```
+
+Schema `lex` giữ dữ liệu từ điển, chỉ đọc với người dùng. Schema `public` giữ bốn bảng:
+`languages`, `user_words`, `review_log`, `profiles`.
+
+| Bảng | Nội dung | Khoá chính |
+| --- | --- | --- |
+| `lex.entries` | Một mục từ. `id` dạng `en:hello` | `id` text |
+| `lex.senses` | Nghĩa của một entry, có `gloss_vi` và `gloss_en` | `id` text |
+| `lex.pronunciations` | IPA và `audio_url`, kèm cột `attribution` chưa dùng | `id` bigint |
+| `lex.examples` | Câu ví dụ, gắn vào entry hoặc sense | `id` bigint |
+| `lex.inflections` | Dạng biến đổi, chủ yếu tiếng Tây Ban Nha | `id` bigint |
+| `lex.lex_relations` | Liên kết đồng nghĩa, trái nghĩa | `id` bigint |
+| `public.user_words` | Từ người dùng lưu, kèm 10 cột `fsrs_*` | `id` uuid |
+| `public.review_log` | Mỗi ngày người dùng có ôn hay không | `(user_id, day)` |
+| `public.profiles` | Role `learner` hoặc `admin`, tên hiển thị | `id` uuid |
+
+Bảng của người dùng bật Row Level Security, policy đều dạng `user_id = auth.uid()`.
+Sáu cột `srs_*` của cơ chế ôn tập cũ đã drop ở migration `0040`.
+
+## Search chạy bằng gì
+
+```mermaid
+graph LR
+  Q["Từ người dùng gõ"] --> F{"Tiếng Việt?"}
+  F -->|"không"| FW["lex.search"]
+  F -->|"có"| RV["lex.search_vi"]
+  FW --> P1["PGroonga trên headword<br/>và traditional"]
+  FW --> P2["pg_trgm trên headword_normalized"]
+  FW --> P3["tsvector zhesen_en, zhesen_es"]
+  RV --> P4["pg_trgm trên gloss_vi_normalized<br/>threshold 0.45"]
+```
+
+PGroonga là lý do search tiếng Trung hoạt động: `lex.search('习')` trả về `学习` dù `习` không
+phải prefix. Không dịch vụ managed Postgres nào khác có extension này, nên nó ràng buộc lựa
+chọn hạ tầng. Xem [Decisions](Decisions) mục 1.
+
+`idx_scan` của index PGroonga luôn bằng 0 kể cả khi nó đang chạy. Đọc execution plan, không
+đọc counter đó.
+
+## Cache
+
+| Lớp | Đặt ở đâu | Thời hạn |
+| --- | --- | --- |
+| Data cache | `unstable_cache` trong `lib/dictionary/cached.ts`, tag `lex` | 3600 giây |
+| Full route cache | `revalidate = 3600` cộng `generateStaticParams` trên mỗi dynamic route | 3600 giây |
+| CDN | `CDN-Cache-Control` trên `/dictionary/search` | `s-maxage=3600` |
+| Browser | `Cache-Control` đặt riêng | `max-age=0, must-revalidate` |
+
+Không có gì gọi `POST /api/revalidate` tự động. Cửa sổ một giờ là bảo đảm freshness duy nhất:
+dữ liệu mới nạp có thể mất tới một tiếng mới xuất hiện.
+
+## Auth
+
+`proxy.ts` chỉ match `/account`, `/wordlist`, `/practice`, `/login`, `/register`, `/auth`.
+Matcher rộng hơn sẽ bắt cả file trong `public/` và gắn `Set-Cookie` vào response lẽ ra cache
+được, khiến Vercel từ chối cache nó.
+
+Trong browser dùng `auth.getSession()`; trên server dùng `auth.getUser()`. Phân quyền nằm ở
+`requirePermanentAccount` phía server và ở RLS, không nằm ở UI.
+
+## AI assistant
+
+Model key chỉ nằm phía server. Mọi lời gọi đi qua `POST /api/ai`. Năm task khai ở
+`lib/ai/tasks.ts`: `enrich`, `coach`, `suggest`, `tags`, `chat`. `aiConfig()` trả null là
+trạng thái hợp lệ: khi deploy không tới được router thì các nút AI biến mất thay vì hỏng.
+
+## CI và deploy
+
+```mermaid
+graph LR
+  V["verify<br/>lint, tsc, 654 test"] --> B["build<br/>next build"]
+  V --> D["deploy<br/>Vercel production"]
+  B --> D
+  M["migrations<br/>số không trùng<br/>lệnh destructive phải khai báo"] --> D
+```
+
+Push lên `master` chạy cả bốn job. `deploy` chỉ chạy khi `verify`, `build` và `migrations`
+đều xanh.
+
+## Lệnh
+
+| Lệnh | Việc |
+| --- | --- |
+| `npm run verify` | lint, rồi `tsc --noEmit`, rồi toàn bộ test. Đây là định nghĩa của "đã kiểm tra" |
+| `npm run dev` | Dev server ở port 3000 |
+| `npm run build` rồi `npm run start` | Bắt buộc trước khi bấm thử bất kỳ thay đổi UI nào |
+| `npx vitest related --run <file>` | Chỉ chạy test import file đó |
