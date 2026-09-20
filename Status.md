@@ -65,6 +65,14 @@ sổ tay đọc qua cache thay vì hỏi thẳng database: lần đầu 2.475 ms
 Hai migration `0045` và `0046` đã chạy lên database ngày 2026-09-20; `0046` ghi lại 40
 trong 425 từ đã lưu, phần còn lại vốn đã đúng hoặc do người dùng tự sửa.
 
+**Tra cứu, 2026-09-20.** Ô tra cứu có thêm ô chọn ngôn ngữ đích, mặc định cả ba, nhớ theo
+trình duyệt. Ngôn ngữ bỏ chọn là ngôn ngữ database không bị hỏi, nên tra một ngôn ngữ mất
+491 ms so với 1.026 ms cho cả ba. Chiều Việt sang ba ngôn ngữ tách thành trang riêng
+, không còn phụ thuộc vào việc đoán ngôn ngữ của câu hỏi. Trang mới
+ nhận cả cụm từ, cả câu hoặc cả đoạn: tách từng từ rồi tra trong từ điển,
+kể cả dạng chia như  ra , và nếu bản triển khai có AI assistant thì thêm bản
+dịch cả đoạn, huỷ được giữa chừng. Lớp tra từng từ chạy được cả khi không có assistant.
+
 **Đợt 2026-09-19.** Mười ba lỗi phía client: năm nút giữ nguyên trạng thái disabled khi
 request hỏng, nút phát âm tự tắt suốt phiên khi danh sách voice về chậm, practice speaking
 không báo gì khi microphone bị chặn, CSV preview hứa import những dòng database sẽ từ chối,
