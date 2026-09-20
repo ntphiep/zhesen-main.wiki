@@ -1,6 +1,6 @@
 # Technical
 
-Cập nhật 2026-09-19, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
+Cập nhật 2026-09-20, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
 thuẫn thì code đúng.
 
 ## Stack
@@ -159,7 +159,7 @@ chọn hạ tầng. Xem [Decisions](Decisions) mục 1.
 | --- | --- | --- |
 | Data cache | `unstable_cache` trong `lib/dictionary/cached.ts`, tag `lex` | 3600 giây |
 | Full route cache | `revalidate = 3600` cộng `generateStaticParams` trên mỗi dynamic route | 3600 giây |
-| CDN | `CDN-Cache-Control` trên `/dictionary/search` | `s-maxage=3600` |
+| CDN | `CDN-Cache-Control` trên `/dictionary/search` và `/dictionary/entry` | `s-maxage=3600` |
 | Browser | `Cache-Control` đặt riêng | `max-age=0, must-revalidate` |
 
 Không có gì gọi `POST /api/revalidate` tự động. Cửa sổ một giờ là bảo đảm freshness duy nhất:

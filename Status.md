@@ -1,6 +1,6 @@
 # Status
 
-Cập nhật 2026-09-19. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-09-20. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
@@ -56,6 +56,13 @@ Mọi link tới entry có phản hồi sau 3 ms.
 trong ô search trả lỗi. Một lỗ hổng open redirect sau khi đăng nhập. URL trong sitemap và thẻ
 chia sẻ trỏ về `localhost`. CSV parser hiểu sai dấu nháy kép và ký tự xuống dòng. AI assistant
 dùng chung một rate limit cho tất cả mọi người.
+
+**Đợt 2026-09-20.** Từ loại hiển thị ba kiểu khác nhau trên ba màn hình, giờ dùng chung
+một dạng viết tắt `n.`, `v.`, `adj.`, giữ tên tiếng Việt khi rê chuột. Một từ có nhiều từ loại
+trước đây chỉ hiện một, và thường là loại sai, vì câu query lấy sense đầu tiên; `tentative`
+giờ trả về cả `adj.` lẫn `n.`. Nghĩa tiếng Việt viết hoa thống nhất ở mọi chỗ. Nút "Xem" trong
+sổ tay đọc qua cache thay vì hỏi thẳng database: lần đầu 2.475 ms, hai lần sau 14 ms và 6 ms.
+Hai migration `0045` và `0046` đi kèm đợt này đã viết xong nhưng chưa chạy lên database.
 
 **Đợt 2026-09-19.** Mười ba lỗi phía client: năm nút giữ nguyên trạng thái disabled khi
 request hỏng, nút phát âm tự tắt suốt phiên khi danh sách voice về chậm, practice speaking
