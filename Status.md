@@ -62,7 +62,8 @@ một dạng viết tắt `n.`, `v.`, `adj.`, giữ tên tiếng Việt khi rê 
 trước đây chỉ hiện một, và thường là loại sai, vì câu query lấy sense đầu tiên; `tentative`
 giờ trả về cả `adj.` lẫn `n.`. Nghĩa tiếng Việt viết hoa thống nhất ở mọi chỗ. Nút "Xem" trong
 sổ tay đọc qua cache thay vì hỏi thẳng database: lần đầu 2.475 ms, hai lần sau 14 ms và 6 ms.
-Hai migration `0045` và `0046` đi kèm đợt này đã viết xong nhưng chưa chạy lên database.
+Hai migration `0045` và `0046` đã chạy lên database ngày 2026-09-20; `0046` ghi lại 40
+trong 425 từ đã lưu, phần còn lại vốn đã đúng hoặc do người dùng tự sửa.
 
 **Đợt 2026-09-19.** Mười ba lỗi phía client: năm nút giữ nguyên trạng thái disabled khi
 request hỏng, nút phát âm tự tắt suốt phiên khi danh sách voice về chậm, practice speaking
