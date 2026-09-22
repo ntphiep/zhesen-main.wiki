@@ -55,12 +55,34 @@ qua, và khoảng cách với bộ test giấu đi nới rộng theo cỡ codeba
 
 ## Repo này có sẵn gì
 
+Bốn lớp, xếp theo thứ tự chúng được nạp vào context.
+
+```mermaid
+graph TB
+  A["AGENTS.md<br/>nạp mọi session"] --> B["rules/tooling.md<br/>nạp mọi session"]
+  B --> C["rules/frontend.md · database.md · testing.md<br/>chỉ nạp khi mở file khớp paths:"]
+  C --> D["skills<br/>chỉ nạp khi gọi"]
+  D --> E["agents<br/>chạy trong session riêng"]
+```
+
 | Thứ | Chỗ | Nó làm gì |
 | --- | --- | --- |
-| Verify gate | `.claude/hooks/verify-gate.ps1` | Chặn kết thúc lượt nếu lint, type hoặc test liên quan còn hỏng |
-| Rule theo đường dẫn | `.claude/rules/database.md`, `testing.md` | Chỉ nạp khi model mở file khớp `paths:`, nên không tốn context ở việc khác |
-| Skill nghiệm thu UI | `.claude/skills/verify-ui/` | Quy trình build, serve, bấm thử, dán bằng chứng. Gõ `/verify-ui` |
 | Quy ước code | `AGENTS.md` | Dưới 200 dòng, chỉ chứa thứ đọc code không suy ra được |
+| Verify gate | `.claude/hooks/verify-gate.ps1` | Chặn kết thúc lượt nếu lint, type hoặc test liên quan còn hỏng |
+| Rule luôn nạp | `.claude/rules/tooling.md` | Khai cái gì đã cài, MCP nào dùng cho việc nào |
+| Rule theo đường dẫn | `frontend.md`, `database.md`, `testing.md` | Chỉ nạp khi model mở file khớp `paths:`, nên không tốn context ở việc khác |
+
+## Ba skill
+
+Gõ trực tiếp, hoặc mô tả việc rồi Claude tự chọn.
+
+| Skill | Gõ | Nó làm gì |
+| --- | --- | --- |
+| Làm một issue | `/fix-issue 33` | Đọc issue, lập kế hoạch nếu cần, sửa, viết test, review, commit |
+| Nghiệm thu UI | `/verify-ui` | Build, chạy, bấm thử, đo cả ở kích thước điện thoại, dán bằng chứng |
+| Đưa lên production | `/ship` | Kiểm tra sạch, push, theo dõi CI, đọc trạng thái bản deploy |
+
+`/ship` chỉ chạy khi bạn gõ. Claude không tự gọi nó, vì nó đẩy thẳng lên production.
 
 ## Sáu agent chuyên trách
 
@@ -88,6 +110,10 @@ trung thường hơn năm agent tản mát.
 Agent xong việc phải dừng. Một agent còn chạy vẫn tiêu token.
 
 Muốn ép chia việc thì nói "chia việc cho các agent". Muốn làm thẳng thì nói "làm inline".
+
+`implementer`, `reviewer` và `qa-runtime` giữ một bộ nhớ riêng giữa các session. Chúng ghi
+lại loại lỗi đã lặp lại và luồng hay hỏng, để lần sau soi chỗ đó trước. Bộ nhớ này nằm ngoài
+repo và không đi theo máy khác.
 
 ## Nguồn
 
