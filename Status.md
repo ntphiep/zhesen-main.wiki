@@ -22,7 +22,7 @@ lên nhánh `master` là một bản deploy mới.
 | Câu ví dụ | 144.997 |
 | File phát âm | 699 |
 | Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 186.430 |
-| Dung lượng database | 453 MB trên trần 500 MB của gói Free |
+| Dung lượng database | 455 MB trên trần 500 MB của gói Free |
 
 ## Latency, đo từ Hà Nội 2026-09-18
 
@@ -43,12 +43,21 @@ xuôi; hiện hai dòng nằm cùng một khoảng.
 
 ## Điểm yếu còn lại
 
+Nhiều lượt tra tiếng Việt cùng lúc thì phần lớn hỏng. Đo trên production ngày 2026-09-22 với
+tám từ chưa ai tra, gửi đồng thời: sáu lượt trả HTTP 503 sau khoảng 5,5 giây, hai lượt còn lại
+trả kết quả sau 1,1 và 5,5 giây. 503 ở đây là statement timeout của Postgres, không phải rate
+limit; người dùng thấy dòng "Từ điển đang khởi động chậm" (issue #7). Một mình một lượt thì
+bình thường: sáu từ đo liền nhau tốn 0,44 tới 1,24 giây.
+
 Database thỉnh thoảng dừng vài giây. Trong cùng đợt đo, một entry mất 6.333 ms và một lượt
 search tiếng Việt mất 3.774 ms, trong khi 20 entry đo ngay sau đó không cái nào vượt 1.339 ms.
 
-Nguyên nhân là cỡ máy, không phải câu query. Gói Free cho 0,5 GB RAM, giữ được 224 MB trong
-`shared_buffers`, còn dữ liệu đã lên 453 MB, qua ngưỡng 450 MB ghi ở [Decisions](Decisions)
-mục 1 để xem lại việc nâng gói.
+Cả hai đều do cỡ máy, không phải câu query. Gói Free cho 0,5 GB RAM, giữ được 224 MB trong
+`shared_buffers`, còn dữ liệu đã lên 455 MB, qua ngưỡng 450 MB ghi ở [Decisions](Decisions)
+mục 1 để xem lại việc nâng gói. Đây là quyết định còn mở duy nhất chặn cả hai vấn đề trên.
+
+Header tràn ngang trên màn hình hẹp: đo ở 360 px, thanh điều hướng rộng 450 px trong khung
+360 px, hai mục "Đăng nhập" và "Đăng ký" bị cắt mất (issue #5).
 
 Một sense sâu, không liên quan, có thể chen vào kết quả đúng: tra "con cá" trả về `fish` rồi
 `dull`, vì sense thứ 17 của `dull` là "câu cá bằng thòng lọng" và bản dịch máy của nó mở đầu

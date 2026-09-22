@@ -44,18 +44,20 @@ Ba điểm quyết định:
 **Đã làm:** `vercel.json` pin function về `icn1` Seoul, và `lex.suggest` đã dùng được trigram
 index (migration `0034`).
 
-**Đã bỏ, khác với khuyến nghị gốc:** báo cáo 2026-09-16 đề nghị đổi 17 chỗ `revalidate: 3600`
-thành `revalidate: false`. Không làm, vì chưa có gì gọi `POST /api/revalidate` tự động, nên
-`revalidate: false` sẽ đóng băng dữ liệu vĩnh viễn. Cửa sổ một giờ là bảo đảm freshness duy
-nhất hiện có.
+**Đã làm một phần, khác với khuyến nghị gốc:** báo cáo 2026-09-16 đề nghị đổi 17 chỗ
+`revalidate: 3600` thành `revalidate: false`. Không đặt `false`, vì chưa có gì gọi
+`POST /api/revalidate` tự động nên dữ liệu sẽ đóng băng vĩnh viễn. Thay vào đó cửa sổ nâng lên
+một tuần ngày 2026-09-22 (`LEX_REVALIDATE` = 604800). Đó vẫn là bảo đảm freshness duy nhất, nên
+sau mỗi lần nạp dữ liệu phải gọi `/api/revalidate` bằng tay.
 
 **Xem lại khi:** database vượt 450 MB, hoặc khi thương mại hoá. Lúc đó mua Supabase Pro 25 USD;
 cộng Vercel Pro 20 USD là 45 USD một tháng cho toàn bộ hạ tầng, vì gói Vercel Hobby cấm dùng
 cho mục đích thương mại.
 
-**Cập nhật 2026-09-22:** database đã lên 453 MB sau đợt ghi 27.964 nghĩa tiếng Việt qua Azure,
-qua ngưỡng 450 MB ở trên. Điều kiện xem lại đã tới; nâng gói hay không là quyết định còn mở,
-chưa nằm trong đợt này.
+**Cập nhật 2026-09-22:** database đã lên 455 MB sau đợt ghi 27.964 nghĩa tiếng Việt qua Azure,
+qua ngưỡng 450 MB ở trên. Điều kiện xem lại đã tới. Ngoài dung lượng còn một triệu chứng thứ hai:
+tám lượt tra tiếng Việt gửi đồng thời thì sáu lượt trả statement timeout (issue #7), vì
+`shared_buffers` 224 MB không giữ nổi 455 MB dữ liệu. Nâng gói hay không là quyết định còn mở.
 
 ---
 

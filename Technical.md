@@ -141,14 +141,21 @@ Sáu cột `srs_*` của cơ chế ôn tập cũ đã drop ở migration `0040`.
 
 ```mermaid
 graph LR
-  Q["Từ người dùng gõ"] --> F{"Tiếng Việt?"}
-  F -->|"không"| FW["lex.search"]
-  F -->|"có"| RV["lex.search_vi"]
+  Q["Người dùng gõ"] --> F{"Gõ vào ô nào?"}
+  F -->|"ô ngoại ngữ"| FW["lex.search"]
+  F -->|"ô tiếng Việt"| RV["lex.search_vi"]
   FW --> P1["PGroonga trên headword<br/>và traditional"]
   FW --> P2["pg_trgm trên headword_normalized"]
   FW --> P3["tsvector zhesen_en, zhesen_es"]
-  RV --> P4["pg_trgm trên gloss_vi_normalized<br/>threshold 0.45"]
+  RV --> P4["btree prefix range<br/>trên lex.gloss_terms"]
+  SG["lex.suggest, gợi ý khi không khớp"] --> P5["pg_trgm trên headword_normalized"]
 ```
+
+Không có bước đoán ngôn ngữ. Ô người dùng gõ vào quyết định hàm nào chạy, vì "an", "ban" và
+"con" đều là headword thật ở cả tiếng Việt lẫn tiếng Anh.
+
+`lex.search_vi` không còn dùng trigram từ migration `0048`: nó khớp bảng `lex.gloss_terms`
+bằng khoảng prefix trên btree. `lex.suggest` là chỗ duy nhất còn gọi trigram.
 
 PGroonga là lý do search tiếng Trung hoạt động: `lex.search('习')` trả về `学习` dù `习` không
 phải prefix. Không dịch vụ managed Postgres nào khác có extension này, nên nó ràng buộc lựa
