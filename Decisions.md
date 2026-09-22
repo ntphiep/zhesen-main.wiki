@@ -53,6 +53,10 @@ nhất hiện có.
 cộng Vercel Pro 20 USD là 45 USD một tháng cho toàn bộ hạ tầng, vì gói Vercel Hobby cấm dùng
 cho mục đích thương mại.
 
+**Cập nhật 2026-09-22:** database đã lên 453 MB sau đợt ghi 27.964 nghĩa tiếng Việt qua Azure,
+qua ngưỡng 450 MB ở trên. Điều kiện xem lại đã tới; nâng gói hay không là quyết định còn mở,
+chưa nằm trong đợt này.
+
 ---
 
 ## 2. Chuyển 699 file phát âm khỏi Wikimedia, nhưng chỉ sau phần ghi công tác giả

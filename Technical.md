@@ -1,6 +1,6 @@
 # Technical
 
-Cập nhật 2026-09-20, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
+Cập nhật 2026-09-22, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
 thuẫn thì code đúng.
 
 ## Stack
@@ -14,7 +14,7 @@ thuẫn thì code đúng.
 | Zod | 4.6.2 | Mọi dữ liệu từ Supabase đi qua `.parse()` |
 | ts-fsrs | 5.4.2 | Thuật toán lên lịch ôn tập |
 | @supabase/ssr | 0.12.7 | Client cho server và cho browser tách riêng |
-| Vitest | 4.1.9 | 90 file test, 654 test |
+| Vitest | 4.1.9 | 98 file test, 709 test |
 | ESLint | 9.39.4 | |
 
 Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase Postgres ở
@@ -25,29 +25,31 @@ Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase Postgre
 ```mermaid
 graph TB
   subgraph Browser
-    SB["SearchBox<br/>client component"]
+    LP["LookupPair, hai LookupPanel<br/>client component"]
     WL["Wordlist, Practice<br/>client component"]
   end
   subgraph "Vercel icn1 Seoul"
     RSC["Server Component<br/>app/**/page.tsx"]
-    API["Route Handler<br/>/dictionary/search<br/>/api/ai"]
+    API["Route Handler<br/>/dictionary/search<br/>/dictionary/translate<br/>/api/ai"]
     PX["proxy.ts<br/>chỉ match route đọc session"]
-    UC["unstable_cache<br/>tag 'lex', 3600s"]
+    UC["unstable_cache<br/>tag 'lex', 604800s"]
   end
   subgraph "Supabase ap-northeast-2 Seoul"
     PG[("Postgres<br/>schema lex + public")]
     AUTH["GoTrue auth"]
   end
   CDN["Vercel CDN<br/>full route cache"]
+  AZ["Azure AI Translator"]
 
-  SB --> API
+  LP --> API
   WL --> PX
   RSC --> UC
   API --> UC
+  API --> AZ
   UC --> PG
   PX --> AUTH
   RSC --> CDN
-  CDN --> SB
+  CDN --> LP
 ```
 
 Ranh giới quan trọng: `lib/dictionary/` và `lib/grammar/` chỉ đọc, dùng anon client và được
@@ -58,27 +60,28 @@ cache. `lib/wordlist/` và `lib/auth/` ghi theo từng người dùng, không ba
 ```mermaid
 sequenceDiagram
   participant U as Người dùng
-  participant S as SearchBox
+  participant S as LookupPanel
   participant R as /dictionary/search
   participant C as unstable_cache
   participant P as Postgres
 
-  U->>S: gõ từ
-  S->>R: GET ?q=...
+  U->>S: gõ từ vào một trong hai ô
+  S->>R: GET ?q=...&dir=vi, hoặc không có dir cho chiều ngoại ngữ
   R->>R: rate limit theo IP
   R->>C: cachedSearch(q)
   alt cache hit
     C-->>R: kết quả đã lưu
   else cache miss
-    C->>P: lex.search + lex.search_vi chạy song song
+    C->>P: lex.search hoặc lex.search_vi, một chiều
     P-->>C: tối đa 24 dòng mỗi ngôn ngữ
   end
   R-->>S: JSON, Cache-Control cho browser<br/>CDN-Cache-Control cho CDN
   S-->>U: hiển thị
 ```
 
-Hai chiều tra chạy song song trong `searchBothDirections` (`lib/dictionary/search.ts:95`).
-Header cache đặt riêng cho browser và cho CDN, vì `s-maxage` không nói gì với browser.
+Mỗi ô gọi đúng một chiều qua `searchOneDirection` (`lib/dictionary/search.ts:120`): ô nào
+người dùng gõ vào quyết định `lex.search` hay `lex.search_vi` chạy, không đoán và không gọi
+cả hai. Header cache đặt riêng cho browser và cho CDN, vì `s-maxage` không nói gì với browser.
 
 ## Luồng lưu từ và ôn tập
 
@@ -126,6 +129,7 @@ Schema `lex` giữ dữ liệu từ điển, chỉ đọc với người dùng. 
 | `lex.examples` | Câu ví dụ, gắn vào entry hoặc sense | `id` bigint |
 | `lex.inflections` | Dạng biến đổi, chủ yếu tiếng Tây Ban Nha | `id` bigint |
 | `lex.lex_relations` | Liên kết đồng nghĩa, trái nghĩa | `id` bigint |
+| `lex.gloss_terms` | Term tách từ `gloss_vi`, phục vụ tra ngược. Sinh lại bằng trigger, không ghi tay | `(entry_id, term)` |
 | `public.user_words` | Từ người dùng lưu, kèm 10 cột `fsrs_*` | `id` uuid |
 | `public.review_log` | Mỗi ngày người dùng có ôn hay không | `(user_id, day)` |
 | `public.profiles` | Role `learner` hoặc `admin`, tên hiển thị | `id` uuid |
@@ -157,13 +161,15 @@ chọn hạ tầng. Xem [Decisions](Decisions) mục 1.
 
 | Lớp | Đặt ở đâu | Thời hạn |
 | --- | --- | --- |
-| Data cache | `unstable_cache` trong `lib/dictionary/cached.ts`, tag `lex` | 3600 giây |
-| Full route cache | `revalidate = 3600` cộng `generateStaticParams` trên mỗi dynamic route | 3600 giây |
+| Data cache | `unstable_cache` trong `lib/dictionary/cached.ts`, tag `lex` | 604800 giây, trừ `getCachedWordOfDay` giữ 3600 |
+| Full route cache | `revalidate = 604800` (`LEX_REVALIDATE`) cộng `generateStaticParams` trên mỗi dynamic route | 604800 giây |
 | CDN | `CDN-Cache-Control` trên `/dictionary/search` và `/dictionary/entry` | `s-maxage=3600` |
 | Browser | `Cache-Control` đặt riêng | `max-age=0, must-revalidate` |
 
-Không có gì gọi `POST /api/revalidate` tự động. Cửa sổ một giờ là bảo đảm freshness duy nhất:
-dữ liệu mới nạp có thể mất tới một tiếng mới xuất hiện.
+Cửa sổ nâng từ một giờ lên một tuần ngày 2026-09-22 (`lib/dictionary/cached.ts:17`): từ điển
+là kho tĩnh, chỉ đổi khi chạy load script, và `POST /api/revalidate` xoá tag `lex` ngay lúc
+đó. Không có gì gọi route này tự động, nên đây vẫn là bảo đảm freshness duy nhất: dữ liệu mới
+nạp mà quên gọi tay có thể mất tới một tuần mới xuất hiện.
 
 ## Auth
 
@@ -180,11 +186,16 @@ Model key chỉ nằm phía server. Mọi lời gọi đi qua `POST /api/ai`. N�
 `lib/ai/tasks.ts`: `enrich`, `coach`, `suggest`, `tags`, `chat`. `aiConfig()` trả null là
 trạng thái hợp lệ: khi deploy không tới được router thì các nút AI biến mất thay vì hỏng.
 
+Bản dịch cả đoạn trong ô tra cứu không đi qua đây. `POST /dictionary/translate`
+(`app/dictionary/translate/route.ts`) gọi thẳng Azure AI Translator qua
+`azureTranslatorConfig()` (`lib/translate/config.ts:19`), tách khỏi `aiConfig()`: hai dịch
+vụ hỏng độc lập nhau. Giới hạn 5.000 ký tự một lần gọi, một request cho mọi ngôn ngữ đích.
+
 ## CI và deploy
 
 ```mermaid
 graph LR
-  V["verify<br/>lint, tsc, 654 test"] --> B["build<br/>next build"]
+  V["verify<br/>lint, tsc, 709 test"] --> B["build<br/>next build"]
   V --> D["deploy<br/>Vercel production"]
   B --> D
   M["migrations<br/>số không trùng<br/>lệnh destructive phải khai báo"] --> D

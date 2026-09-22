@@ -1,11 +1,15 @@
 # Status
 
-Cập nhật 2026-09-20. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-09-22. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
-Tra xuôi từ tiếng Trung, Tây Ban Nha và Anh; tra ngược từ tiếng Việt; lưu từ vào wordlist;
-ôn lại theo lịch FSRS; luyện tập bằng sáu mode. Có một AI assistant tuỳ chọn, tắt được.
+Trang "Dịch" (route `/dictionary`) cho hai ô cạnh nhau, mỗi ô một chiều: tiếng Việt sang Anh, Trung, Tây Ban Nha
+và ngược lại, đổi chỗ được, ghi nhớ theo trình duyệt. Dán cả cụm từ, cả câu hay cả đoạn vào
+một ô thì tách ra tra từng từ, kèm bản dịch cả đoạn qua Azure AI Translator khi bản triển
+khai có cấu hình. Dưới hai ô là một dải từ thông dụng xoay vòng theo ngôn ngữ và dải từ
+người dùng vừa tra hoặc vừa lưu. Lưu từ vào wordlist; ôn lại theo lịch FSRS; luyện tập bằng
+sáu mode. Có một AI assistant tuỳ chọn, tắt được, tách riêng khỏi Azure Translator.
 
 Chạy tại <https://zhesen-main.vercel.app>. Function và database cùng đặt ở Seoul. Mỗi lần push
 lên nhánh `master` là một bản deploy mới.
@@ -14,9 +18,11 @@ lên nhánh `master` là một bản deploy mới.
 | --- | --- |
 | Entry | 36.361 |
 | Sense | 183.526 |
+| Sense tiếng Anh có nghĩa tiếng Việt | 109.182 trên 146.071 |
 | Câu ví dụ | 144.997 |
 | File phát âm | 699 |
-| Dung lượng database | 383 MB trên trần 500 MB của gói Free |
+| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 186.430 |
+| Dung lượng database | 453 MB trên trần 500 MB của gói Free |
 
 ## Latency, đo từ Hà Nội 2026-09-18
 
@@ -41,8 +47,15 @@ Database thỉnh thoảng dừng vài giây. Trong cùng đợt đo, một entry
 search tiếng Việt mất 3.774 ms, trong khi 20 entry đo ngay sau đó không cái nào vượt 1.339 ms.
 
 Nguyên nhân là cỡ máy, không phải câu query. Gói Free cho 0,5 GB RAM, giữ được 224 MB trong
-`shared_buffers`, còn dữ liệu là 383 MB. Phần không vừa phải đọc từ đĩa. Xem
-[Decisions](Decisions) mục 1.
+`shared_buffers`, còn dữ liệu đã lên 453 MB, qua ngưỡng 450 MB ghi ở [Decisions](Decisions)
+mục 1 để xem lại việc nâng gói.
+
+Một sense sâu, không liên quan, có thể chen vào kết quả đúng: tra "con cá" trả về `fish` rồi
+`dull`, vì sense thứ 17 của `dull` là "câu cá bằng thòng lọng" và bản dịch máy của nó mở đầu
+bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha dưới ô tra lẫn cả từ tiếng
+Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
+(issue #55). `zh:水` chưa có sense "nước" nào, không riêng gì thiếu nghĩa tiếng Việt (#52).
+`zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
 
 ## Đã sửa trong đợt 2026-09-18
 
@@ -66,12 +79,25 @@ Hai migration `0045` và `0046` đã chạy lên database ngày 2026-09-20; `004
 trong 425 từ đã lưu, phần còn lại vốn đã đúng hoặc do người dùng tự sửa.
 
 **Tra cứu, 2026-09-20.** Ô tra cứu có thêm ô chọn ngôn ngữ đích, mặc định cả ba, nhớ theo
-trình duyệt. Ngôn ngữ bỏ chọn là ngôn ngữ database không bị hỏi, nên tra một ngôn ngữ mất
-491 ms so với 1.026 ms cho cả ba. Chiều Việt sang ba ngôn ngữ tách thành trang riêng
-`/dictionary/reverse`, không còn phụ thuộc vào việc đoán ngôn ngữ của câu hỏi. Trang mới
-`/dictionary/text` nhận cả cụm từ, cả câu hoặc cả đoạn: tách từng từ rồi tra trong từ điển,
-kể cả dạng chia như `jumps` ra `jump`, và nếu bản triển khai có AI assistant thì thêm bản
-dịch cả đoạn, huỷ được giữa chừng. Lớp tra từng từ chạy được cả khi không có assistant.
+trình duyệt. Chiều Việt sang ba ngôn ngữ tách thành trang riêng, không còn phụ thuộc vào
+việc đoán ngôn ngữ của câu hỏi. Đây là bước đệm; hình dạng cuối cùng nằm ở mục dưới.
+
+**Đợt 2026-09-22.** Trang tách hẳn thành hai ô cố định thay vì đoán hướng: box "Tiếng Việt
+sang Anh, Trung, Tây Ban Nha" và box ngược lại, chọn được "2 chiều" hoặc chỉ một ô, đổi chỗ
+được bằng nút riêng. Lý do là "an", "ban", "con" đều là headword thật ở cả tiếng Việt lẫn
+tiếng Anh, nên đoán sai đủ nhiều để tra "cá" trả về cả ca, can và called. Trang riêng
+`/dictionary/text` bị bỏ; tra một đoạn văn giờ nằm ngay trong mỗi ô, kèm bản dịch cả đoạn
+qua Azure AI Translator (`POST /dictionary/translate`) thay vì qua AI assistant, giới hạn
+5.000 ký tự. Trang A-Z duyệt theo chữ cái bị bỏ, thay bằng dải từ thông dụng xoay vòng và
+dải từ người dùng vừa tra dưới hai ô.
+
+Nghĩa tiếng Việt còn thiếu trên các sense tiếng Anh được dịch máy qua Azure: 27.964 sense
+được ghi, nâng số sense tiếng Anh có nghĩa tiếng Việt từ 85.128 lên 109.182 trên tổng
+146.071. Chỉ mục tra ngược (`lex.gloss_terms`) sau đó được lọc bớt các sense chỉ nêu tên
+riêng, địa danh hoặc trỏ sang entry khác, từ 211.562 xuống còn 186.430 dòng, vì bản dịch máy
+đã đưa cả những dòng như "sông battle" hay "bang new york" vào chỉ mục. Trang chi tiết một
+từ được cache một tuần thay vì một giờ: đo trên production, một từ chưa ai mở tốn 542 tới
+1.723 ms, mở lại tốn 128 tới 159 ms.
 
 **Đợt 2026-09-19.** Mười ba lỗi phía client: năm nút giữ nguyên trạng thái disabled khi
 request hỏng, nút phát âm tự tắt suốt phiên khi danh sách voice về chậm, practice speaking
