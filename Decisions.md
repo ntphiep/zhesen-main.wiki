@@ -7,7 +7,9 @@ phần đã làm, và điều kiện phải xem lại.
 
 ## 1. Chuyển database sang AWS EC2, chạy Supabase self-hosted
 
-Quyết định 2026-09-22. Trạng thái: **đã kết luận, đang làm, theo dõi ở issue #57.**
+Quyết định 2026-09-22. Trạng thái: **đã làm, cutover 2026-09-23** (issue #57). Project
+Supabase Cloud `cvltsyoweddhpkomuevz` giữ nguyên, đóng băng, tới 2026-10-23 làm đường
+rollback.
 
 Vấn đề là dung lượng. Gói Free của Supabase cho 500 MB; chạm trần thì database chuyển sang
 chế độ chỉ đọc cho tới khi xuống dưới 475 MB. Database đang ở 455 MB, trong đó dữ liệu từ
@@ -32,7 +34,7 @@ Aurora bị loại vì giá.
 ```mermaid
 graph LR
   V["Vercel icn1 Seoul"] --> CF["CloudFront, HTTPS"]
-  CF --> E["EC2 Seoul: Envoy, GoTrue, PostgREST,<br/>Postgres 17.6 với PGroonga"]
+  CF -->|"VPC origin"| E["EC2 Seoul: Envoy, GoTrue, PostgREST,<br/>Postgres 17.6 với PGroonga"]
   E --> SES["SES, email xác nhận"]
   E -.-> S3["S3 và EBS snapshot, backup hằng ngày"]
 ```

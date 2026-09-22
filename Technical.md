@@ -1,6 +1,6 @@
 # Technical
 
-Cập nhật 2026-09-22, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
+Cập nhật 2026-09-23, đọc từ code tại commit trên nhánh `master`. Khi trang này và code mâu
 thuẫn thì code đúng.
 
 ## Stack
@@ -17,9 +17,9 @@ thuẫn thì code đúng.
 | Vitest | 4.1.9 | 98 file test, 709 test |
 | ESLint | 9.39.4 | |
 
-Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase Postgres ở
-`ap-northeast-2` Seoul, gói Free, đang chuyển sang Supabase self-hosted trên AWS EC2 cùng
-region ([Decisions](Decisions) mục 1, issue #57). Sơ đồ dưới sẽ đổi khối Supabase sau cutover.
+Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase tự host trên một EC2 tại
+`ap-northeast-2` Seoul sau CloudFront, cutover ngày 2026-09-23 từ gói Free của Supabase Cloud
+([Decisions](Decisions) mục 1, issue #57).
 
 ## Kiến trúc
 
@@ -35,7 +35,7 @@ graph TB
     PX["proxy.ts<br/>chỉ match route đọc session"]
     UC["unstable_cache<br/>tag 'lex', 604800s"]
   end
-  subgraph "Supabase ap-northeast-2 Seoul"
+  subgraph "AWS ap-northeast-2: CloudFront → EC2 (Envoy, GoTrue, PostgREST, Postgres 17 + PGroonga)"
     PG[("Postgres<br/>schema lex + public")]
     AUTH["GoTrue auth"]
   end
@@ -55,6 +55,23 @@ graph TB
 
 Ranh giới quan trọng: `lib/dictionary/` và `lib/grammar/` chỉ đọc, dùng anon client và được
 cache. `lib/wordlist/` và `lib/auth/` ghi theo từng người dùng, không bao giờ được cache.
+
+## Hạ tầng
+
+Một EC2 `t4g.medium` tại `ap-northeast-2`, không mở cổng vào công khai, chỉ vào qua SSM
+Session Manager. CloudFront đứng trước Envoy qua VPC origin, một CloudFront Function ở lớp
+viewer-request chỉ cho qua `/auth/v1/` và `/rest/v1/`, còn lại trả 403.
+
+![Kiến trúc AWS](images/aws-architecture.png)
+
+Cutover chạy `infra/supabase/bin/migrate.sh full` rồi `resync-users --force`, xác minh số
+dòng và md5 của `lex.entries` khớp hai bên trước khi đổi `NEXT_PUBLIC_SUPABASE_URL` và anon
+key trên Vercel.
+
+![Các bước migration](images/aws-migration-steps.png)
+
+Đăng ký tài khoản mới đang trả HTTP 500 vì địa chỉ gửi mail của SES chưa xác minh và SES còn
+ở sandbox, chưa được cấp production access; xem issue #6.
 
 ## Luồng tra cứu
 

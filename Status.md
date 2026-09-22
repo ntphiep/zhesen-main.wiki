@@ -1,6 +1,6 @@
 # Status
 
-Cập nhật 2026-09-22. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-09-23. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
@@ -22,7 +22,7 @@ lên nhánh `master` là một bản deploy mới.
 | Câu ví dụ | 144.997 |
 | File phát âm | 699 |
 | Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 186.430 |
-| Dung lượng database | 455 MB trên trần 500 MB của gói Free; đang chuyển sang AWS EC2, issue #57 |
+| Dung lượng database | Tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
 
 ## Latency, đo từ Hà Nội 2026-09-18
 
@@ -42,20 +42,6 @@ Hai chiều tra cứu giờ tốn như nhau. Trước đợt sửa, search tiế
 xuôi; hiện hai dòng nằm cùng một khoảng.
 
 ## Điểm yếu còn lại
-
-Nhiều lượt tra tiếng Việt cùng lúc thì phần lớn hỏng. Đo trên production ngày 2026-09-22 với
-tám từ chưa ai tra, gửi đồng thời: sáu lượt trả HTTP 503 sau khoảng 5,5 giây, hai lượt còn lại
-trả kết quả sau 1,1 và 5,5 giây. 503 ở đây là statement timeout của Postgres, không phải rate
-limit; người dùng thấy dòng "Từ điển đang khởi động chậm" (issue #7). Một mình một lượt thì
-bình thường: sáu từ đo liền nhau tốn 0,44 tới 1,24 giây.
-
-Database thỉnh thoảng dừng vài giây. Trong cùng đợt đo, một entry mất 6.333 ms và một lượt
-search tiếng Việt mất 3.774 ms, trong khi 20 entry đo ngay sau đó không cái nào vượt 1.339 ms.
-
-Cả hai đều do cỡ máy, không phải câu query. Gói Free cho 0,5 GB RAM, giữ được 224 MB trong
-`shared_buffers`, còn dữ liệu đã lên 455 MB, sát trần 500 MB của gói. Quyết định ngày
-2026-09-22 là chuyển database sang AWS EC2 chạy Supabase self-hosted, xem [Decisions](Decisions)
-mục 1; việc theo dõi ở issue #57.
 
 Header tràn ngang trên màn hình hẹp: đo ở 360 px, thanh điều hướng rộng 450 px trong khung
 360 px, hai mục "Đăng nhập" và "Đăng ký" bị cắt mất (issue #5).
@@ -113,6 +99,11 @@ từ được cache một tuần thay vì một giờ: đo trên production, m�
 request hỏng, nút phát âm tự tắt suốt phiên khi danh sách voice về chậm, practice speaking
 không báo gì khi microphone bị chặn, CSV preview hứa import những dòng database sẽ từ chối,
 nút gắn tag sinh tag trùng khi wordlist đã có từ 40 tag trở lên.
+
+**Đợt 2026-09-23.** Database chuyển sang Supabase tự host trên AWS EC2 (issue #57), khép lại
+vấn đề `shared_buffers` 224 MB của gói Free. Đo lại tám lượt tra tiếng Việt gửi đồng thời trên
+production: cả tám trả HTTP 200 trong 0,60 tới 1,13 giây; cùng phép đo trước cutover cho sáu
+trên tám lượt trả HTTP 503 sau khoảng 5,5 giây (issue #7, đóng).
 
 ## Hai kết quả đo rồi bỏ
 
