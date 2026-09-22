@@ -22,7 +22,7 @@ lên nhánh `master` là một bản deploy mới.
 | Câu ví dụ | 144.997 |
 | File phát âm | 699 |
 | Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 186.430 |
-| Dung lượng database | 455 MB trên trần 500 MB của gói Free |
+| Dung lượng database | 455 MB trên trần 500 MB của gói Free; đang chuyển sang AWS EC2, issue #57 |
 
 ## Latency, đo từ Hà Nội 2026-09-18
 
@@ -53,8 +53,9 @@ Database thỉnh thoảng dừng vài giây. Trong cùng đợt đo, một entry
 search tiếng Việt mất 3.774 ms, trong khi 20 entry đo ngay sau đó không cái nào vượt 1.339 ms.
 
 Cả hai đều do cỡ máy, không phải câu query. Gói Free cho 0,5 GB RAM, giữ được 224 MB trong
-`shared_buffers`, còn dữ liệu đã lên 455 MB, qua ngưỡng 450 MB ghi ở [Decisions](Decisions)
-mục 1 để xem lại việc nâng gói. Đây là quyết định còn mở duy nhất chặn cả hai vấn đề trên.
+`shared_buffers`, còn dữ liệu đã lên 455 MB, sát trần 500 MB của gói. Quyết định ngày
+2026-09-22 là chuyển database sang AWS EC2 chạy Supabase self-hosted, xem [Decisions](Decisions)
+mục 1; việc theo dõi ở issue #57.
 
 Header tràn ngang trên màn hình hẹp: đo ở 360 px, thanh điều hướng rộng 450 px trong khung
 360 px, hai mục "Đăng nhập" và "Đăng ký" bị cắt mất (issue #5).

@@ -5,59 +5,45 @@ phần đã làm, và điều kiện phải xem lại.
 
 ---
 
-## 1. Không chuyển database đi đâu cả
+## 1. Chuyển database sang AWS EC2, chạy Supabase self-hosted
 
-Nghiên cứu 2026-09-16. Trạng thái: **đã kết luận, phần cần làm đã làm xong.**
+Quyết định 2026-09-22. Trạng thái: **đã kết luận, đang làm, theo dõi ở issue #57.**
 
-Nút thắt không nằm ở database engine mà ở khoảng cách mạng. `lex.search` chỉ tốn 46,3 ms
-bên trong Postgres, trong khi người dùng chờ 319 tới 582 ms. Vercel Function khi đó chạy ở
-`iad1` Washington còn Supabase ở `ap-northeast-2` Seoul, nên mỗi cache miss đi Việt Nam sang
-Washington sang Seoul rồi quay về.
+Vấn đề là dung lượng. Gói Free của Supabase cho 500 MB; chạm trần thì database chuyển sang
+chế độ chỉ đọc cho tới khi xuống dưới 475 MB. Database đang ở 455 MB, trong đó dữ liệu từ
+điển khoảng 197 MB và hai index PGroonga chiếm 91 MB cố định. Mở rộng vốn tiếng Anh (issue
+#36) hay nạp thêm bất kỳ nguồn nào đều bị chặn. Triệu chứng thứ hai cùng gốc: gói Free cho
+0,5 GB RAM, `shared_buffers` 224 MB không giữ nổi 455 MB, nên tám lượt tra tiếng Việt gửi
+đồng thời thì sáu lượt trả statement timeout (issue #7).
+
+| Phương án | Dung lượng | Search tiếng Trung | Tháng | Sửa code |
+| --- | --- | --- | --- | --- |
+| Supabase Pro | 8 GB | giữ PGroonga | 25 USD tiền mặt | 0 |
+| **EC2 Seoul chạy Supabase self-hosted** | tuỳ đĩa | giữ PGroonga | 23 tới 38 USD, credit trả | **0** |
+| RDS Postgres | tuỳ đĩa | mất PGroonga, viết lại; vẫn cần một máy cho auth và PostgREST | khoảng 40 USD | 9 file |
+| Aurora Serverless v2 | tuỳ | mất PGroonga | từ 73 USD | 9 file |
+
+Chọn EC2 vì ba điều. Credit AWS 163,70 USD trả tiền máy được khoảng bảy tháng, Pro thì không
+dùng credit được. App chỉ đọc `NEXT_PUBLIC_SUPABASE_URL` và anon key, nên chạy nguyên bộ
+Supabase bằng Docker trên EC2 là đổi một biến môi trường, không sửa code, giữ PGroonga, auth
+và RLS. Máy riêng cho phép cài thêm thứ khác về sau. Marketplace bị loại vì credit không trả;
+Aurora bị loại vì giá.
 
 ```mermaid
 graph LR
-  U["Người dùng<br/>Việt Nam"] -->|"trước"| W["Vercel Function<br/>iad1 Washington"]
-  W --> S["Supabase Postgres<br/>ap-northeast-2 Seoul"]
-  U -->|"sau"| K["Vercel Function<br/>icn1 Seoul"]
-  K --> S
-  style W fill:#fde2e2,stroke:#c0392b
-  style K fill:#e2f6e2,stroke:#27ae60
+  V["Vercel icn1 Seoul"] --> CF["CloudFront, HTTPS"]
+  CF --> E["EC2 Seoul: Envoy, GoTrue, PostgREST,<br/>Postgres 17.6 với PGroonga"]
+  E --> SES["SES, email xác nhận"]
+  E -.-> S3["S3 và EBS snapshot, backup hằng ngày"]
 ```
 
-| Phương án | Search tiếng Trung | Latency ước tính khi cache miss | Chi phí thấp nhất mỗi tháng | File phải sửa |
-| --- | --- | --- | --- | --- |
-| **Giữ Supabase, pin region** | giữ nguyên PGroonga | **khoảng 140 ms** | 0 USD, hoặc 25 USD gói Pro | **0** |
-| Aurora Serverless v2 | mất PGroonga, viết lại bằng `pg_bigm` | khoảng 110 ms, cộng 15 giây khi resume | 73 USD | 9 |
-| RDS `db.t4g.micro` | mất PGroonga, viết lại bằng `pg_bigm` | khoảng 110 ms | 20,55 USD | 9 |
-| SQLite FTS5 tĩnh trên CloudFront | mất hẳn tiếng Trung | khoảng 20 ms | dưới 1 USD | 9, cộng viết mới tầng query |
-| OpenSearch Serverless | viết lại toàn bộ ranking | chưa đo | 350,40 USD | 9, cộng viết mới tầng query |
+**Đã làm trước đó, giữ nguyên:** nghiên cứu 2026-09-16 đo `lex.search` tốn 46,3 ms trong
+Postgres trong khi người dùng chờ 319 tới 582 ms, nguyên nhân là function Vercel ở Washington
+còn database ở Seoul. `vercel.json` đã pin function về `icn1` Seoul. Kết luận "không chuyển
+database" hôm đó dựa trên dung lượng 383 MB còn chỗ; điều kiện xem lại là vượt 450 MB, đã tới.
 
-Ba điểm quyết định:
-
-- PGroonga đang làm việc thật. `lex.search('习', ['zh'], 8)` trả về `学习`, mà `习` không phải
-  prefix của `学习` và các nhánh còn lại đều bị chặn theo ngôn ngữ. Không dịch vụ AWS nào có
-  PGroonga, nên mọi phương án migration đều mất search tiếng Trung.
-- Không phương án AWS nào rẻ hơn Supabase Pro khi đã cộng PostgREST, auth, connection pooling,
-  backup và monitoring, những thứ Supabase tính trong giá.
-- Dung lượng chật nhưng chưa vỡ: 383 MB trên trần 500 MB của gói Free. Gói Pro cho 8 GB.
-
-**Đã làm:** `vercel.json` pin function về `icn1` Seoul, và `lex.suggest` đã dùng được trigram
-index (migration `0034`).
-
-**Đã làm một phần, khác với khuyến nghị gốc:** báo cáo 2026-09-16 đề nghị đổi 17 chỗ
-`revalidate: 3600` thành `revalidate: false`. Không đặt `false`, vì chưa có gì gọi
-`POST /api/revalidate` tự động nên dữ liệu sẽ đóng băng vĩnh viễn. Thay vào đó cửa sổ nâng lên
-một tuần ngày 2026-09-22 (`LEX_REVALIDATE` = 604800). Đó vẫn là bảo đảm freshness duy nhất, nên
-sau mỗi lần nạp dữ liệu phải gọi `/api/revalidate` bằng tay.
-
-**Xem lại khi:** database vượt 450 MB, hoặc khi thương mại hoá. Lúc đó mua Supabase Pro 25 USD;
-cộng Vercel Pro 20 USD là 45 USD một tháng cho toàn bộ hạ tầng, vì gói Vercel Hobby cấm dùng
-cho mục đích thương mại.
-
-**Cập nhật 2026-09-22:** database đã lên 455 MB sau đợt ghi 27.964 nghĩa tiếng Việt qua Azure,
-qua ngưỡng 450 MB ở trên. Điều kiện xem lại đã tới. Ngoài dung lượng còn một triệu chứng thứ hai:
-tám lượt tra tiếng Việt gửi đồng thời thì sáu lượt trả statement timeout (issue #7), vì
-`shared_buffers` 224 MB không giữ nổi 455 MB dữ liệu. Nâng gói hay không là quyết định còn mở.
+**Xem lại khi:** credit hết, dự kiến khoảng tháng 4 năm 2027. Lúc đó so tiền mặt cho EC2 với
+Supabase Pro 25 USD.
 
 ---
 

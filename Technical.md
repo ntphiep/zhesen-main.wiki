@@ -18,7 +18,8 @@ thuẫn thì code đúng.
 | ESLint | 9.39.4 | |
 
 Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase Postgres ở
-`ap-northeast-2` Seoul, gói Free.
+`ap-northeast-2` Seoul, gói Free, đang chuyển sang Supabase self-hosted trên AWS EC2 cùng
+region ([Decisions](Decisions) mục 1, issue #57). Sơ đồ dưới sẽ đổi khối Supabase sau cutover.
 
 ## Kiến trúc
 

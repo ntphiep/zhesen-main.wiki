@@ -7,7 +7,7 @@ Chạy tại <https://zhesen-main.vercel.app>.
 | --- | --- |
 | [Status](Status) | Sản phẩm làm được gì, nhanh chậm ra sao, còn vướng gì |
 | [Technical](Technical) | Stack nào, kiến trúc ra sao, database có gì |
-| [Decisions](Decisions) | Hai quyết định hạ tầng: kết luận và điều kiện xem lại |
+| [Decisions](Decisions) | Hai quyết định hạ tầng: chuyển database sang AWS, và hosting file phát âm |
 | [Working with Claude](Working-with-Claude) | Cách giao việc cho Claude Code trên repo này |
 | [Bảng ZHESEN](https://github.com/users/ntphiep/projects/2) | Issue nào đang mở, đang làm cái nào |
 
