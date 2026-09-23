@@ -105,6 +105,18 @@ vấn đề `shared_buffers` 224 MB của gói Free. Đo lại tám lượt tra 
 production: cả tám trả HTTP 200 trong 0,60 tới 1,13 giây; cùng phép đo trước cutover cho sáu
 trên tám lượt trả HTTP 503 sau khoảng 5,5 giây (issue #7, đóng).
 
+Sổ tay chuyển sang phân trang thật, chọn 25, 50, 100 hoặc 200 từ mỗi trang, có nút tới trang
+đầu, trước, sau, cuối và dòng cho biết đang xem những dòng nào trên tổng số bao nhiêu; trước
+đó phải bấm "Xem thêm" chín lần mới hết một sổ tay 425 từ. Bảng có mười lăm cột thay vì chín
+cột cố định, bật tắt từng cột được, sắp xếp được theo mọi cột có thứ tự, và ghim tối đa ba
+cột vào mép trái để từ vẫn nằm trong tầm nhìn khi cuộn ngang. Trên điện thoại chỉ giữ một cột
+ghim, vì ba cột ghim chiếm 524 px trong khi màn hình 390 px chỉ có 342 px nội dung. Mọi lựa
+chọn nhớ theo trình duyệt (issue #61).
+
+Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ thống, nhớ theo trình duyệt và
+áp trước khi trang vẽ ra, đo trên 31 lượt tải trang không lượt nào nháy sai màu. Trang cũng
+hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
+
 ## Hai kết quả đo rồi bỏ
 
 Ghi lại để không ai thử lại.
