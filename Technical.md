@@ -14,7 +14,7 @@ thuẫn thì code đúng.
 | Zod | 4.6.2 | Mọi dữ liệu từ Supabase đi qua `.parse()` |
 | ts-fsrs | 5.4.2 | Thuật toán lên lịch ôn tập |
 | @supabase/ssr | 0.12.7 | Client cho server và cho browser tách riêng |
-| Vitest | 4.1.9 | 98 file test, 709 test |
+| Vitest | 4.1.9 | 115 file test, 848 test |
 | ESLint | 9.39.4 | |
 
 Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase tự host trên một EC2 tại
@@ -151,6 +151,7 @@ Schema `lex` giữ dữ liệu từ điển, chỉ đọc với người dùng. 
 | `public.user_words` | Từ người dùng lưu, kèm 10 cột `fsrs_*` | `id` uuid |
 | `public.review_log` | Mỗi ngày người dùng có ôn hay không | `(user_id, day)` |
 | `public.profiles` | Role `learner` hoặc `admin`, tên hiển thị | `id` uuid |
+| `public.admin_audit` | Một dòng cho mỗi lần admin sửa tài khoản hoặc nội dung, chỉ ghi qua hàm, RLS chặn update và delete | `id` bigint |
 
 Bảng của người dùng bật Row Level Security, policy đều dạng `user_id = auth.uid()`.
 Sáu cột `srs_*` của cơ chế ôn tập cũ đã drop ở migration `0040`.
@@ -205,6 +206,22 @@ Matcher rộng hơn sẽ bắt cả file trong `public/` và gắn `Set-Cookie` 
 Trong browser dùng `auth.getSession()`; trên server dùng `auth.getUser()`. Phân quyền nằm ở
 `requirePermanentAccount` phía server và ở RLS, không nằm ở UI.
 
+## Admin
+
+`/admin`, `/admin/users`, `/admin/content` và `/admin/health` chỉ mở khi `profiles.role =
+'admin'` (`requireAdmin`, `lib/auth/admin.ts`); một learner đã đăng nhập nhận trang 404 chứ
+không phải redirect, để `/admin` không lộ ra là tồn tại, và mọi route dưới `/api/admin/`
+kiểm tra lại bằng cùng hàm. `proxy.ts` khớp thêm `/admin/:path*` và `/api/admin/:path*`,
+`app/robots.ts` chặn `/admin` khỏi index.
+
+PostgREST giờ lộ thêm schema `admin`: mỗi hàm bên trong tự gọi `admin.assert_admin()` trước,
+từ chối người gọi ẩn danh hoặc không phải admin, và `revoke all ... from public` trên cả
+schema lẫn từng hàm. Migration `0056` tới `0060` dựng schema này cùng bảng
+`public.admin_audit` ở trên.
+
+`/admin/health` đọc CloudWatch alarm qua một vai trò AWS chỉ đọc, nhận quyền bằng Vercel OIDC
+(`infra/terraform/vercel-oidc.tf`), không dùng access key dài hạn.
+
 ## AI assistant
 
 Model key chỉ nằm phía server. Mọi lời gọi đi qua `POST /api/ai`. Năm task khai ở
@@ -220,7 +237,7 @@ vụ hỏng độc lập nhau. Giới hạn 5.000 ký tự một lần gọi, m�
 
 ```mermaid
 graph LR
-  V["verify<br/>lint, tsc, 709 test"] --> B["build<br/>next build"]
+  V["verify<br/>lint, tsc, 848 test"] --> B["build<br/>next build"]
   V --> D["deploy<br/>Vercel production"]
   B --> D
   M["migrations<br/>số không trùng<br/>lệnh destructive phải khai báo"] --> D
