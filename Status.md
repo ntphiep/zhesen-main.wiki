@@ -119,7 +119,7 @@ hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng
 
 Một khu vực quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`) mở tại `/admin`: đọc
 số liệu database, quản lý tài khoản người dùng, sửa nội dung entry và sense, xoá cache, và
-theo dõi CloudWatch alarm cùng tuổi bản backup qua một vai trò AWS chỉ đọc (issue #58).
+theo dõi CloudWatch alarm cùng tuổi bản backup qua một IAM role chỉ đọc (issue #58).
 
 ## Hai kết quả đo rồi bỏ
 

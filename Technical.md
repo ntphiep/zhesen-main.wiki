@@ -211,7 +211,7 @@ Trong browser dùng `auth.getSession()`; trên server dùng `auth.getUser()`. Ph
 `/admin`, `/admin/users`, `/admin/content` và `/admin/health` chỉ mở khi `profiles.role =
 'admin'` (`requireAdmin`, `lib/auth/admin.ts`); một learner đã đăng nhập nhận trang 404 chứ
 không phải redirect, để `/admin` không lộ ra là tồn tại, và mọi route dưới `/api/admin/`
-kiểm tra lại bằng cùng hàm. `proxy.ts` khớp thêm `/admin/:path*` và `/api/admin/:path*`,
+kiểm tra lại bằng `adminUser` trong cùng file rồi trả 404. `proxy.ts` khớp thêm `/admin/:path*` và `/api/admin/:path*`,
 `app/robots.ts` chặn `/admin` khỏi index.
 
 PostgREST giờ lộ thêm schema `admin`: mỗi hàm bên trong tự gọi `admin.assert_admin()` trước,
@@ -219,7 +219,7 @@ từ chối người gọi ẩn danh hoặc không phải admin, và `revoke all
 schema lẫn từng hàm. Migration `0056` tới `0060` dựng schema này cùng bảng
 `public.admin_audit` ở trên.
 
-`/admin/health` đọc CloudWatch alarm qua một vai trò AWS chỉ đọc, nhận quyền bằng Vercel OIDC
+`/admin/health` đọc CloudWatch alarm, snapshot EBS và bản dump database qua một IAM role chỉ đọc, nhận quyền bằng Vercel OIDC
 (`infra/terraform/vercel-oidc.tf`), không dùng access key dài hạn.
 
 ## AI assistant
