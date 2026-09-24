@@ -35,8 +35,7 @@ Aurora bị loại vì giá.
 graph LR
   V["Vercel icn1 Seoul"] --> CF["CloudFront, HTTPS"]
   CF -->|"VPC origin"| E["EC2 Seoul: Envoy, GoTrue, PostgREST,<br/>Postgres 17.6 với PGroonga"]
-  E --> SES["SES, email xác nhận"]
-  E -.-> S3["S3 và EBS snapshot, backup hằng ngày"]
+  E -.-> S3["S3, pg_dump hằng ngày"]
 ```
 
 **Đã làm trước đó, giữ nguyên:** nghiên cứu 2026-09-16 đo `lex.search` tốn 46,3 ms trong

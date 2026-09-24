@@ -70,8 +70,12 @@ key trên Vercel.
 
 ![Các bước migration](images/aws-migration-steps.png)
 
-Đăng ký tài khoản mới đang trả HTTP 500 vì địa chỉ gửi mail của SES chưa xác minh và SES còn
-ở sandbox, chưa được cấp production access; xem issue #6.
+Tài khoản là email cộng mật khẩu, không có bước xác nhận qua mail: GoTrue chạy với
+`GOTRUE_MAILER_AUTOCONFIRM=true` và không cấu hình SMTP, nên không có magic link và không có
+đặt lại mật khẩu. Người dùng ẩn danh gắn email và mật khẩu vào đúng tài khoản đang giữ sổ tay
+trong một bước, giữ nguyên user id. Làm lại khi có người dùng thật.
+
+Backup là bản `pg_dump` hằng đêm lên S3, giữ 30 ngày; không còn EBS snapshot.
 
 ## Luồng tra cứu
 
@@ -219,8 +223,8 @@ từ chối người gọi ẩn danh hoặc không phải admin, và `revoke all
 schema lẫn từng hàm. Migration `0056` tới `0060` dựng schema này cùng bảng
 `public.admin_audit` ở trên.
 
-`/admin/health` đọc CloudWatch alarm, snapshot EBS và bản dump database qua một IAM role chỉ đọc, nhận quyền bằng Vercel OIDC
-(`infra/terraform/vercel-oidc.tf`), không dùng access key dài hạn.
+`/admin/health` đọc CloudWatch alarm và bản dump database qua một IAM role chỉ đọc, nhận quyền bằng Vercel OIDC
+(`infra/terraform/modules/vercel`), không dùng access key dài hạn.
 
 ## AI assistant
 
