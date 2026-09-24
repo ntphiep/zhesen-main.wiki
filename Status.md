@@ -117,9 +117,17 @@ Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ th�
 áp trước khi trang vẽ ra, đo trên 31 lượt tải trang không lượt nào nháy sai màu. Trang cũng
 hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
 
-Một khu vực quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`) mở tại `/admin`: đọc
-số liệu database, quản lý tài khoản người dùng, sửa nội dung entry và sense, xoá cache, và
-theo dõi CloudWatch alarm cùng tuổi bản backup qua một IAM role chỉ đọc (issue #58).
+Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`), mở từ trang
+`/account` thay vì thanh đầu trang (issue #58, #62 tới #65):
+
+- Tổng quan và Kiến trúc: trạng thái từng thành phần, người dùng, dung lượng, nơi app và
+  database đang chạy, phiên bản stack.
+- Dữ liệu: data dictionary của 20 bảng và 175 cột, lấy từ comment trong database.
+- Giám sát: Postgres cập nhật mỗi 10 giây, máy chủ và container mỗi 30 giây, biểu đồ 24 giờ
+  và 7 ngày, truy vấn tốn thời gian nhất, alarm, backup, log container.
+- Hạ tầng: bật, tắt, khởi động lại EC2, khởi động lại container, sao lưu ngay, chi phí AWS.
+- Console: SQL chỉ đọc hoặc được ghi, lệnh shell, khôi phục bản dump ra database riêng.
+- `/rescue`: bật lại máy chủ bằng khoá cứu hộ khi database đã tắt.
 
 ## Hai kết quả đo rồi bỏ
 

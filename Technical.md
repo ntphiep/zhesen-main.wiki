@@ -212,7 +212,7 @@ Trong browser dùng `auth.getSession()`; trên server dùng `auth.getUser()`. Ph
 
 ## Admin
 
-`/admin`, `/admin/users`, `/admin/content` và `/admin/health` chỉ mở khi `profiles.role =
+Mọi trang dưới `/admin` chỉ mở khi `profiles.role =
 'admin'` (`requireAdmin`, `lib/auth/admin.ts`); một learner đã đăng nhập nhận trang 404 chứ
 không phải redirect, để `/admin` không lộ ra là tồn tại, và mọi route dưới `/api/admin/`
 kiểm tra lại bằng `adminUser` trong cùng file rồi trả 404. `proxy.ts` khớp thêm `/admin/:path*` và `/api/admin/:path*`,
@@ -220,11 +220,26 @@ kiểm tra lại bằng `adminUser` trong cùng file rồi trả 404. `proxy.ts`
 
 PostgREST giờ lộ thêm schema `admin`: mỗi hàm bên trong tự gọi `admin.assert_admin()` trước,
 từ chối người gọi ẩn danh hoặc không phải admin, và `revoke all ... from public` trên cả
-schema lẫn từng hàm. Migration `0056` tới `0060` dựng schema này cùng bảng
+schema lẫn từng hàm. Migration `0056` tới `0064` dựng schema này cùng bảng
 `public.admin_audit` ở trên.
 
-`/admin/health` đọc CloudWatch alarm và bản dump database qua một IAM role chỉ đọc, nhận quyền bằng Vercel OIDC
-(`infra/terraform/modules/vercel`), không dùng access key dài hạn.
+Phần AWS của bảng điều khiển dùng role `zhesen-vercel-health`, nhận quyền bằng Vercel OIDC
+(`infra/terraform/modules/vercel`), không dùng access key dài hạn. Role đọc CloudWatch, S3 và
+Cost Explorer, bật tắt đúng một instance, và chạy lệnh trên instance đó qua SSM Run Command.
+SSM chỉ trả về 24.000 ký tự đầu của mỗi luồng output, nên kết quả dài hơn bị cắt và trang nói rõ.
+
+Thao tác làm gián đoạn hoặc chạy lệnh tuỳ ý (tắt, khởi động lại, SQL được ghi, lệnh shell)
+cần gõ lại tên đối tượng và đăng nhập trong 10 phút gần nhất, đọc từ claim `amr` của access
+token. SQL chỉ đọc và khôi phục bản dump chỉ cần lần đăng nhập gần đây. Route ghi một dòng
+`admin_audit` qua `admin.record` trước khi làm, không ghi được thì không làm, rồi gửi email qua
+SNS topic `zhesen-alerts`. Bật máy khi database đã tắt là việc của `/rescue`.
+
+Khôi phục chạy nền trên instance, tải bản dump từ S3 vào một database `restore_<ngày dump>_<giờ
+chạy>`, và từ chối khi đã có 2 bản như vậy, vì mỗi bản chiếm ổ đĩa bằng database thật.
+
+`/rescue` nằm ngoài matcher của `proxy.ts` và không gọi Supabase. Nó so khoá nhập vào với
+SecureString `/zhesen/prod/admin_rescue_secret` trong SSM, đặt cookie ký HMAC sống 30 phút, và
+chỉ cho xem trạng thái và bật máy.
 
 ## AI assistant
 
