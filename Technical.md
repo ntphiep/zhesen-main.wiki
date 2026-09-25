@@ -234,6 +234,11 @@ token. SQL chỉ đọc và khôi phục bản dump chỉ cần lần đăng nh�
 `admin_audit` qua `admin.record` trước khi làm, không ghi được thì không làm, rồi gửi email qua
 SNS topic `zhesen-alerts`. Bật máy khi database đã tắt là việc của `/rescue`.
 
+Change type trên `/admin/infra` stop instance, đổi type trong 4 loại t4g.small tới t4g.xlarge
+rồi start lại, gián đoạn khoảng 2 tới 3 phút. Giá mỗi loại lấy từ AWS Pricing API, cache 24
+giờ. Terraform bỏ qua `instance_type` (`ignore_changes`), nên một lần apply không đổi type về
+giá trị trong `terraform.tfvars`.
+
 Khôi phục chạy nền trên instance, tải bản dump từ S3 vào một database `restore_<ngày dump>_<giờ
 chạy>`, và từ chối khi đã có 2 bản như vậy, vì mỗi bản chiếm ổ đĩa bằng database thật.
 

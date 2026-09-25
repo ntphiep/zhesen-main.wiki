@@ -2,8 +2,6 @@
 
 Cập nhật 2026-09-26. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
-Đang làm: bố cục mới cho khu admin, gồm ERD và nhãn tiếng Anh (issue #66), và khối EC2 có đổi instance type (issue #67).
-
 ## Sản phẩm làm được gì
 
 Trang "Dịch" (route `/dictionary`) cho hai ô cạnh nhau, mỗi ô một chiều: tiếng Việt sang Anh, Trung, Tây Ban Nha
@@ -120,16 +118,20 @@ Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ th�
 hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
 
 Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`), mở từ trang
-`/account` thay vì thanh đầu trang (issue #58, #62 tới #65):
+`/account` thay vì thanh đầu trang. Nhãn, nút và đơn vị trong admin là tiếng Anh; chỉ dòng
+giải thích, cảnh báo và lỗi là tiếng Việt (issue #58, #62 tới #67). Menu có 7 mục chia 2 nhóm:
 
-- Tổng quan và Kiến trúc: trạng thái từng thành phần, người dùng, dung lượng, nơi app và
-  database đang chạy, phiên bản stack.
-- Dữ liệu: data dictionary của 20 bảng và 175 cột, lấy từ comment trong database.
-- Giám sát: Postgres cập nhật mỗi 10 giây, máy chủ và container mỗi 30 giây, biểu đồ 24 giờ
-  và 7 ngày, truy vấn tốn thời gian nhất, alarm, backup, log container.
-- Hạ tầng: bật, tắt, khởi động lại EC2, khởi động lại container, sao lưu ngay, chi phí AWS.
-- Console: SQL chỉ đọc hoặc được ghi, lệnh shell, khôi phục bản dump ra database riêng.
-- `/rescue`: bật lại máy chủ bằng khoá cứu hộ khi database đã tắt.
+| Nhóm | Mục | Nội dung |
+| --- | --- | --- |
+| Observe | Overview | Trạng thái 5 thành phần, KPI (users, entries, database size, AWS cost tháng này), sơ đồ kiến trúc Vercel, AWS region, VPC, EC2, phiên bản stack |
+| Observe | Monitor | Postgres mỗi 10 giây, server và container mỗi 30 giây, biểu đồ 24 giờ và 7 ngày, query chậm, alarm, log container |
+| Observe | Database | ERD và danh sách bảng theo schema, mở dòng để xem cột; SQL chỉ đọc hoặc được ghi; restore bản dump ra database riêng |
+| Operate | Infrastructure | Thông tin EC2 (type, vCPU, RAM, AMI, volume, IP), đổi instance type, start, stop, reboot, restart container, backup, shell, chi phí AWS |
+| Operate | Users | Danh sách account, xoá, gộp |
+| Operate | Content | Độ phủ theo ngôn ngữ, sửa nghĩa, đánh dấu entry |
+| Operate | Audit log | Mọi thao tác của admin |
+
+`/rescue` bật lại server bằng khoá cứu hộ khi database đã tắt.
 
 ## Hai kết quả đo rồi bỏ
 
