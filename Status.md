@@ -1,6 +1,8 @@
 # Status
 
-Cập nhật 2026-09-23. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-09-26. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+
+Đang làm: bố cục mới cho khu admin, gồm ERD và nhãn tiếng Anh (issue #66), và khối EC2 có đổi instance type (issue #67).
 
 ## Sản phẩm làm được gì
 
