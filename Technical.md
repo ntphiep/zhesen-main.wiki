@@ -147,10 +147,10 @@ Schema `lex` giữ dữ liệu từ điển, chỉ đọc với người dùng. 
 | --- | --- | --- |
 | `lex.entries` | Một mục từ. `id` dạng `en:hello` | `id` text |
 | `lex.senses` | Nghĩa của một entry, có `gloss_vi` và `gloss_en` | `id` text |
-| `lex.pronunciations` | IPA và `audio_url`, kèm cột `attribution` chưa dùng | `id` bigint |
+| `lex.pronunciations` | IPA và `audio_url`. `source_ref` giữ tên file trên Wikimedia Commons, trang file đó ghi tác giả và giấy phép. Cột `attribution` vẫn chưa dùng | `id` bigint |
 | `lex.examples` | Câu ví dụ, gắn vào entry hoặc sense | `id` bigint |
-| `lex.inflections` | Dạng biến đổi, chủ yếu tiếng Tây Ban Nha | `id` bigint |
-| `lex.lex_relations` | Liên kết đồng nghĩa, trái nghĩa | `id` bigint |
+| `lex.inflections` | Dạng biến đổi của một từ: số nhiều, thì quá khứ, cách viết khác, lỗi chính tả thường gặp | `id` bigint |
+| `lex.lex_relations` | Đồng nghĩa, trái nghĩa, phái sinh, cùng gốc, và từ Open English WordNet: khái niệm rộng hơn, hẹp hơn, cùng nhóm. `related_entry_id` trỏ tới entry đích khi entry đó có | `id` bigint |
 | `lex.gloss_terms` | Term tách từ `gloss_vi`, phục vụ tra ngược. Sinh lại bằng trigger, không ghi tay | `(entry_id, term)` |
 | `public.user_words` | Từ người dùng lưu, kèm 10 cột `fsrs_*` | `id` uuid |
 | `public.review_log` | Mỗi ngày người dùng có ôn hay không | `(user_id, day)` |
