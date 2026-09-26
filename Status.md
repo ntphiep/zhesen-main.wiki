@@ -118,15 +118,14 @@ Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ th�
 hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
 
 Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`), mở từ trang
-`/account` thay vì thanh đầu trang. Nhãn, nút và đơn vị trong admin là tiếng Anh; chỉ dòng
-giải thích, cảnh báo và lỗi là tiếng Việt (issue #58, #62 tới #67). Menu có 7 mục chia 2 nhóm:
+`/account` thay vì thanh đầu trang. Toàn bộ chữ trong admin là tiếng Anh (issue #58, #62 tới #67). Menu có 7 mục chia 2 nhóm:
 
 | Nhóm | Mục | Nội dung |
 | --- | --- | --- |
 | Observe | Overview | Trạng thái 5 thành phần, KPI (users, entries, database size, AWS cost tháng này), sơ đồ kiến trúc Vercel, AWS region, VPC, EC2, phiên bản stack |
 | Observe | Monitor | Postgres mỗi 10 giây, server và container mỗi 30 giây, biểu đồ 24 giờ và 7 ngày, query chậm, alarm, log container |
 | Observe | Database | ERD và danh sách bảng theo schema, mở dòng để xem cột; SQL chỉ đọc hoặc được ghi; restore bản dump ra database riêng |
-| Operate | Infrastructure | Thông tin EC2 (type, vCPU, RAM, AMI, volume, IP), đổi instance type, start, stop, reboot, restart container, backup, shell, chi phí AWS |
+| Operate | Infrastructure | Thông tin EC2, đổi instance type, start, stop, reboot, restart container, backup, shell, bảng AWS services kèm chi phí từng service, cấu hình cảnh báo Slack hoặc Telegram |
 | Operate | Users | Danh sách account, xoá, gộp |
 | Operate | Content | Độ phủ theo ngôn ngữ, sửa nghĩa, đánh dấu entry |
 | Operate | Audit log | Mọi thao tác của admin |

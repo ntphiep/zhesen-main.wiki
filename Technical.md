@@ -239,6 +239,11 @@ rồi start lại, gián đoạn khoảng 2 tới 3 phút. Giá mỗi loại l�
 giờ. Terraform bỏ qua `instance_type` (`ignore_changes`), nên một lần apply không đổi type về
 giá trị trong `terraform.tfvars`.
 
+Cảnh báo không còn gửi email. Owner lưu Slack webhook hoặc Telegram bot trên `/admin/infra`,
+giá trị nằm trong SecureString `/zhesen/prod/alert_channels`. Thao tác admin gửi thẳng tới đó.
+Alarm CloudWatch, budget và `/rescue` đi qua SNS topic `zhesen-alerts`, topic này có một HTTPS
+subscription tới `/api/alerts/sns`; route kiểm chữ ký SNS và chỉ nhận đúng topic đó.
+
 Khôi phục chạy nền trên instance, tải bản dump từ S3 vào một database `restore_<ngày dump>_<giờ
 chạy>`, và từ chối khi đã có 2 bản như vậy, vì mỗi bản chiếm ổ đĩa bằng database thật.
 
