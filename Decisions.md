@@ -114,8 +114,9 @@ chứa từ này" lẫn "Từ cùng gốc". Ở 1440 px cột phải hết sớm
 | Cột phải | Dạng từ trên một dòng, Từ liên quan chia tab và bỏ mục trùng, Ngôn ngữ khác, Ngữ pháp, Trợ lý |
 | Điện thoại | Một cột: đầu trang, nghĩa, dạng từ, ví dụ, từ liên quan, ngôn ngữ khác, ngữ pháp, trợ lý |
 
-Trang rộng 1200 px thay vì 1024 (issue #50). Bấm vào một từ thì khung trang hiện ngay, dữ liệu
-điền vào sau, thay vì màn hình đứng yên tới khi server trả xong.
+Trang rộng 1200 px thay vì 1024 (issue #50). Trỏ chuột, focus hoặc chạm vào một từ thì trang
+của từ đó được tải trước, và link hiện chấm chờ trong lúc tải. Không dùng khung chờ `loading.tsx`:
+khung đó làm từ không tồn tại trả mã 200 thay vì 404.
 
 Hai phần cần dữ liệu mới. "Nghĩa hay dùng nhất" đọc cột `lex.senses.sense_frequency`, trước
 nay để trống. "Ví dụ của chính nghĩa đó" đọc `lex.examples.sense_id`: câu từ Wiktionary đã có

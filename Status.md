@@ -54,8 +54,7 @@ Một sense sâu, không liên quan, có thể chen vào kết quả đúng: tra
 `dull`, vì sense thứ 17 của `dull` là "câu cá bằng thòng lọng" và bản dịch máy của nó mở đầu
 bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha dưới ô tra lẫn cả từ tiếng
 Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
-(issue #55). `zh:水` chưa có sense "nước" nào, không riêng gì thiếu nghĩa tiếng Việt (#52).
-`zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
+(issue #55). `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
 
 Ô tiếng Việt sang tiếng Anh chỉ tìm được entry có nghĩa tiếng Việt. 707.058 entry tiếng Anh
 chưa có, trong đó 59.833 là từ thông dụng, nên tra "người tham dự" không ra attendee (#75).
@@ -156,6 +155,12 @@ file trên Wikimedia Commons, nơi ghi tác giả và giấy phép (issue #29). 
 (issue #39). Mục "Cụm từ chứa từ này" giờ xếp cụm quen thuộc lên đầu, như "let the cat out of
 the bag" cho cat, và dòng "Dạng gốc của" không còn ghi give là dạng của gyve hay water là
 dạng của this (#73).
+
+Trang một từ có bố cục mới, rộng 1.200 px, quyết định ở [Decisions](Decisions): nghĩa nhóm theo
+từ loại, mỗi từ loại 5 nghĩa, nghĩa nào có câu ví dụ gắn sẵn thì hiện ngay dưới nghĩa đó. Cột
+phải gom dạng từ, từ liên quan chia tab, ngôn ngữ khác và ngữ pháp. 455 từ tiếng Trung lấy lại
+2.275 nghĩa bị bỏ sót lúc nạp CC-CEDICT, trong đó 水 giờ là "nước" (#52). Ngữ pháp tiếng Anh có
+thêm trình độ C1 với 16 điểm ngữ pháp và 75 câu ví dụ.
 
 ## Hai kết quả đo rồi bỏ
 
