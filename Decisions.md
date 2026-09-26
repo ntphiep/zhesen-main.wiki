@@ -110,10 +110,12 @@ Trang rộng 1200 px thay vì 1024 (issue #50). Bấm vào một từ thì khung
 điền vào sau, thay vì màn hình đứng yên tới khi server trả xong.
 
 Hai phần cần dữ liệu mới. "Nghĩa hay dùng nhất" đọc cột `lex.senses.sense_frequency`, trước
-nay để trống. "Ví dụ của chính nghĩa đó" đọc `lex.examples.sense_id`, trước nay chưa câu nào
-có. Với 17.427 từ tiếng Anh trình độ A1 tới B2, AI router của project xếp nghĩa, gắn ví dụ vào
-nghĩa và viết nghĩa tiếng Việt còn thiếu. Azure Translator dịch những câu ví dụ trang hiện ra.
-Từ chưa qua bước này vẫn hiện đúng: nghĩa theo thứ tự cũ, ví dụ gom vào "Ví dụ khác".
+nay để trống. "Ví dụ của chính nghĩa đó" đọc `lex.examples.sense_id`: câu từ Wiktionary đã có
+cột này, câu từ Tatoeba thì chưa. Trong 17.427 từ tiếng Anh trình độ A1 tới B2, 12.692 từ đã có
+ít nhất một ví dụ gắn nghĩa. AI router của project xếp nghĩa, gắn các câu Tatoeba vào nghĩa và
+viết nghĩa tiếng Việt còn thiếu. Azure Translator dịch những câu ví dụ trang hiện ra. Câu từ
+Cambridge chưa dùng tới khi kiểm tra xong licence. Từ chưa qua bước này vẫn hiện đúng: nghĩa
+theo thứ tự cũ, ví dụ gom vào "Ví dụ khác".
 
 **Xem lại khi:** mở rộng bước dữ liệu ra C1, C2 hoặc sang tiếng Tây Ban Nha. Tiếng Tây Ban Nha
 hiện chưa có câu ví dụ nào.
