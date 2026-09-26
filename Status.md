@@ -118,7 +118,7 @@ Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ th�
 hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
 
 Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profiles.role = 'admin'`), mở từ trang
-`/account` thay vì thanh đầu trang. Toàn bộ chữ trong admin là tiếng Anh (issue #58, #62 tới #67). Menu có 8 mục chia 2 nhóm:
+`/account` thay vì thanh đầu trang. Toàn bộ chữ trong admin là tiếng Anh (issue #58, #62 tới #67, #74). Menu có 8 mục chia 2 nhóm:
 
 | Nhóm | Mục | Nội dung |
 | --- | --- | --- |
@@ -131,7 +131,8 @@ Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profi
 | Operate | Content | Độ phủ theo ngôn ngữ, sửa nghĩa, đánh dấu entry |
 | Operate | Audit log | Mọi thao tác của admin |
 
-`/rescue` bật lại server bằng khoá cứu hộ khi database đã tắt.
+`/rescue` bật lại server bằng khoá cứu hộ khi database đã tắt. Cảnh báo Slack hoặc Telegram
+chưa gửi thử lần nào vì owner chưa lưu kênh nào (#74).
 
 ## Hai kết quả đo rồi bỏ
 
