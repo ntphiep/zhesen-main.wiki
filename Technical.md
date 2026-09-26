@@ -110,7 +110,7 @@ cả hai. Header cache đặt riêng cho browser và cho CDN, vì `s-maxage` kh�
 ```mermaid
 graph LR
   A["Bấm lưu từ"] --> B["ensureSession<br/>lib/supabase/session.ts"]
-  B -->|"chưa có account"| C["tạo anonymous user"]
+  B -->|"chưa có session"| C["từ chối, không tạo account"]
   B --> D["insert public.user_words"]
   E["Làm xong một practice mode"] --> F["gradeForMode<br/>lib/practice/grading.ts"]
   F --> G["gradeWordById<br/>lib/wordlist/review.ts"]
@@ -118,8 +118,10 @@ graph LR
   H --> I["update cột fsrs_* trên user_words"]
 ```
 
-Account ẩn danh chỉ tạo ở lần ghi đầu tiên, không tạo ở middleware. Tra cứu không cần
-account. Cả sáu practice mode đều phải ghi vào lịch FSRS; riêng speaking không bao giờ báo
+Không chỗ nào tạo account ẩn danh nữa, vì account ẩn danh nằm trong cookie của một browser và
+mất theo cookie đó. Lưu từ cần account email. Account ẩn danh tạo từ trước vẫn ghi được, và
+các trang cần account đưa nó sang `/register` để gắn email mà giữ nguyên sổ tay. Tra cứu
+không cần account. Cả sáu practice mode đều phải ghi vào lịch FSRS; riêng speaking không bao giờ báo
 fail, vì speech recognition nhận nhầm do tiếng ồn hoặc microphone sẽ xoá tiến độ thật.
 
 ## Database

@@ -71,6 +71,22 @@ graph TB
 | Verify gate | `.claude/hooks/verify-gate.ps1` | Chặn kết thúc lượt nếu lint, type hoặc test liên quan còn hỏng |
 | Rule luôn nạp | `.claude/rules/tooling.md` | Khai cái gì đã cài, MCP nào dùng cho việc nào |
 | Rule theo đường dẫn | `frontend.md`, `database.md`, `testing.md` | Chỉ nạp khi model mở file khớp `paths:`, nên không tốn context ở việc khác |
+| Tóm tắt đầu session | `.claude/hooks/session-digest.ps1` | Mỗi lần mở, resume hoặc `/clear`: in việc mở trên board, các worktree đang có người làm, và thay đổi từ session trước |
+| Chặn sửa main checkout | `.claude/hooks/worktree-guard.ps1` | Từ chối sửa file trong main checkout, bảo session vào worktree riêng |
+
+## Nhiều session cùng lúc
+
+Mỗi session làm trong một worktree riêng. Worktree là một thư mục làm việc riêng của git,
+dùng chung lịch sử với repo. Main checkout, tức thư mục repo gốc
+`C:\Users\Hiep\Desktop\zhesen\zhesen-main`, chỉ để đọc. Khi mọi session sửa chung một thư
+mục, verify gate của session này chặn vì file dở dang của session khác.
+
+- Mở session: gõ `claude -w <tên-việc>`, hoặc mở `claude` như thường. Claude tự vào worktree
+  trước lần sửa đầu tiên.
+- Đầu session, Claude nhận bản tóm tắt: việc mở trên board theo priority, session nào đang
+  làm ở worktree nào với file nào chưa commit, và commit, issue, trang wiki đã đổi từ lần mở
+  session trước. Main checkout cũng được cập nhật lên `master` mới nhất lúc đó.
+- Xong việc, `/ship` rebase lên `master`, chạy verify, push, rồi xoá worktree.
 
 ## Ba skill
 
@@ -120,6 +136,8 @@ repo và không đi theo máy khác.
 - [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
 - [Agent teams](https://code.claude.com/docs/en/agent-teams) — ba tới năm agent, mỗi agent là một session riêng
 - [Subagents](https://code.claude.com/docs/en/sub-agents)
+- [Worktrees](https://code.claude.com/docs/en/worktrees)
+- [Hooks](https://code.claude.com/docs/en/hooks)
 - [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [SpecBench](https://arxiv.org/abs/2605.21384) — reward hacking trên bộ test nhìn thấy được
 - [Instruction adherence in coding agent config files](https://arxiv.org/abs/2605.10039)
