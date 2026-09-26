@@ -62,11 +62,18 @@ Một EC2 `t4g.medium` tại `ap-northeast-2`, không mở cổng vào công kha
 Session Manager. CloudFront đứng trước Envoy qua VPC origin, một CloudFront Function ở lớp
 viewer-request chỉ cho qua `/auth/v1/`, `/rest/v1/` và `/ai/v1/`, còn lại trả 403.
 
-Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI. Envoy chuyển
-`/ai/v1/` tới API `/v1/` của nó, nơi 9router tự kiểm API key. Dashboard của 9router chỉ nghe
-trên loopback của host, mở bằng `infra/supabase/bin/router-tunnel.ps1`. Dữ liệu của nó, gồm
-token đăng nhập provider, nằm ở `/opt/zhesen/9router`, ngoài bản dump hằng đêm. Postgres có
-`/dev/shm` 256 MB (`shm_size`), vì mức 64 MB mặc định làm hash join song song lỗi.
+Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI và là router duy
+nhất của owner. Envoy chuyển `/ai/v1/` tới API `/v1/` của nó, nơi 9router tự kiểm API key.
+Dashboard của 9router chỉ nghe trên loopback của host. Postgres có `/dev/shm` 256 MB
+(`shm_size`), vì mức 64 MB mặc định làm hash join song song lỗi.
+
+| Việc | Cách làm |
+| --- | --- |
+| Mở dashboard 9router | Chạy `pwsh infra/supabase/bin/router-tunnel.ps1` và giữ cửa sổ đó mở, rồi vào `http://localhost:20128/dashboard` bằng mật khẩu dashboard của 9router. |
+| Nối client kiểu OpenAI (Cursor, Hermes) | Base URL `https://dzt4vtlz9hm79.cloudfront.net/ai/v1`, API key lấy ở mục API Keys của dashboard. |
+| Nối client kiểu Anthropic (Claude Code) | `ANTHROPIC_BASE_URL=https://dzt4vtlz9hm79.cloudfront.net/ai`, cùng API key. |
+| Backup | `bin/backup.sh` chép `/opt/zhesen/9router/db/data.sqlite`, gồm API key và token đăng nhập provider, vào `s3://zhesen-db-backups-<account>/9router/` lúc 03:30 UTC. |
+| Khôi phục | Dừng `zhesen-9router`, chép file backup về `/opt/zhesen/9router/db/data.sqlite`, rồi chạy lại container. |
 
 ![Kiến trúc AWS](images/aws-architecture.png)
 

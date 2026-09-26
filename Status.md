@@ -57,10 +57,6 @@ bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha 
 Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
 (issue #55). `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
 
-Trong bài nghe chép, nút phát âm đọc to đáp án cho trình đọc màn hình, vì nhãn của nút chứa
-chính từ cần gõ (#76). Trang `/admin/secrets` chưa được owner bấm thử lần nào, và phần đổi
-`jwt_secret` cần Vercel token mới chạy được (#77).
-
 ## Đã sửa trong đợt 2026-09-18
 
 **Latency.** Query search tiếng Việt siết `pg_trgm.similarity_threshold` từ 0,3 lên 0,45:
