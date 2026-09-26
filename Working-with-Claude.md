@@ -82,11 +82,14 @@ dùng chung lịch sử với repo. Main checkout, tức thư mục repo gốc
 mục, verify gate của session này chặn vì file dở dang của session khác.
 
 - Mở session: gõ `claude -w <tên-việc>`, hoặc mở `claude` như thường. Claude tự vào worktree
-  trước lần sửa đầu tiên.
+  trước lần sửa đầu tiên. Worktree mới nhận sẵn `.env.local` và ghi chú của các subagent
+  (`.claude/agent-memory/`), nên implementer, reviewer và qa-runtime vẫn nhớ những gì đã học.
 - Đầu session, Claude nhận bản tóm tắt: việc mở trên board theo priority, session nào đang
   làm ở worktree nào với file nào chưa commit, và commit, issue, trang wiki đã đổi từ lần mở
-  session trước. Main checkout cũng được cập nhật lên `master` mới nhất lúc đó.
-- Xong việc, `/ship` rebase lên `master`, chạy verify, push, rồi xoá worktree.
+  session trước. Main checkout cũng được cập nhật lên `master` mới nhất lúc đó. Mạng chậm thì
+  bản tóm tắt vẫn ra trong khoảng 20 giây và ghi rõ phần nào chưa lấy được.
+- Xong việc, `/ship` rebase lên `master`, chạy verify, push, chép ghi chú mới của subagent về
+  main checkout, rồi xoá worktree.
 
 ## Ba skill
 
