@@ -1,6 +1,6 @@
 # Decisions
 
-Hai quyết định hạ tầng đã nghiên cứu xong. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
+Ba quyết định đã nghiên cứu xong: hai về hạ tầng, một về bố cục trang chi tiết từ. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
 phần đã làm, và điều kiện phải xem lại.
 
 ---
@@ -86,3 +86,34 @@ graph TD
 **Xem lại khi:** người dùng thật bắt đầu nhận HTTP 429 từ Wikimedia, lúc đó chuyển ngay và bỏ
 điều kiện làm bước 1 trước, vì khi đó nút phát âm đang hỏng chứ không phải chậm. Hoặc khi dự
 án bắt đầu tự sinh audio, vì lúc đó cần object store dù sao đi nữa.
+
+---
+
+## 3. Bố cục trang chi tiết từ
+
+Quyết định 2026-09-26. Trạng thái: **đang làm.** Bản vẽ ở
+[Figma](https://www.figma.com/design/P1pMFlNe1BovvqyTE38Ilq), frame `A2 · Desktop 1440` và
+`A2 · Phone 390`; ba frame A, B, C phía trên là các hướng đã so trước khi chọn.
+
+Trang cũ đặt 3 nghĩa đầu theo thứ tự từ điển gốc, nên nghĩa thứ tư của take là "bắt bóng" trong
+cricket. Ví dụ nằm tách khỏi nghĩa. Bốn khối từ liên quan lặp nhau: take up nằm cả ở "Cụm từ
+chứa từ này" lẫn "Từ cùng gốc". Ở 1440 px cột phải hết sớm và bỏ trống nửa dưới trang.
+
+| Vùng | Nội dung |
+| --- | --- |
+| Đầu trang | Từ, trình độ, phát âm, nút lưu, một dòng nối 5 nghĩa chính, nút nhảy tới từng từ loại, Ví dụ và Từ liên quan |
+| Cột trái | Nghĩa nhóm theo từ loại. Mỗi từ loại hiện 5 nghĩa hay dùng nhất, mỗi nghĩa kèm 1 ví dụ của chính nó. Phần còn lại mở ngay tại chỗ. Cuối cột là "Ví dụ khác", 3 câu |
+| Cột phải | Dạng từ trên một dòng, Từ liên quan chia tab và bỏ mục trùng, Ngôn ngữ khác, Ngữ pháp, Trợ lý |
+| Điện thoại | Một cột: đầu trang, nghĩa, dạng từ, ví dụ, từ liên quan, ngôn ngữ khác, ngữ pháp, trợ lý |
+
+Trang rộng 1200 px thay vì 1024 (issue #50). Bấm vào một từ thì khung trang hiện ngay, dữ liệu
+điền vào sau, thay vì màn hình đứng yên tới khi server trả xong.
+
+Hai phần cần dữ liệu mới. "Nghĩa hay dùng nhất" đọc cột `lex.senses.sense_frequency`, trước
+nay để trống. "Ví dụ của chính nghĩa đó" đọc `lex.examples.sense_id`, trước nay chưa câu nào
+có. Với 17.427 từ tiếng Anh trình độ A1 tới B2, AI router của project xếp nghĩa, gắn ví dụ vào
+nghĩa và viết nghĩa tiếng Việt còn thiếu. Azure Translator dịch những câu ví dụ trang hiện ra.
+Từ chưa qua bước này vẫn hiện đúng: nghĩa theo thứ tự cũ, ví dụ gom vào "Ví dụ khác".
+
+**Xem lại khi:** mở rộng bước dữ liệu ra C1, C2 hoặc sang tiếng Tây Ban Nha. Tiếng Tây Ban Nha
+hiện chưa có câu ví dụ nào.
