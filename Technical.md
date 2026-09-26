@@ -156,6 +156,7 @@ Schema `lex` giữ dữ liệu từ điển, chỉ đọc với người dùng. 
 | `public.review_log` | Mỗi ngày người dùng có ôn hay không | `(user_id, day)` |
 | `public.profiles` | Role `learner` hoặc `admin`, tên hiển thị | `id` uuid |
 | `public.admin_audit` | Một dòng cho mỗi lần admin sửa tài khoản hoặc nội dung, chỉ ghi qua hàm, RLS chặn update và delete | `id` bigint |
+| `admin.host_samples` | Số đo server và container mỗi 5 giây, giữ 1 giờ, chỉ đọc qua `admin.host_samples_since` | `at` timestamptz |
 
 Bảng của người dùng bật Row Level Security, policy đều dạng `user_id = auth.uid()`.
 Sáu cột `srs_*` của cơ chế ôn tập cũ đã drop ở migration `0040`.
@@ -227,6 +228,11 @@ Phần AWS của bảng điều khiển dùng role `zhesen-vercel-health`, nhậ
 (`infra/terraform/modules/vercel`), không dùng access key dài hạn. Role đọc CloudWatch, S3 và
 Cost Explorer, bật tắt đúng một instance, và chạy lệnh trên instance đó qua SSM Run Command.
 SSM chỉ trả về 24.000 ký tự đầu của mỗi luồng output, nên kết quả dài hơn bị cắt và trang nói rõ.
+
+Số đo server và container lấy từ container `zhesen-sampler` trên instance. Nó ghi một dòng vào
+`admin.host_samples` mỗi 5 giây và chỉ giữ 1 giờ (migration `0072`). Trang đọc bảng này qua
+PostgREST, đo từ laptop mỗi lần 0,5 tới 1,4 giây thay vì 3,4 tới 3,9 giây qua SSM. Khi dòng mới
+nhất cũ hơn 20 giây, trang quay về đọc một lần qua SSM và không có biểu đồ 1 giờ.
 
 Thao tác làm gián đoạn hoặc chạy lệnh tuỳ ý (tắt, khởi động lại, SQL được ghi, lệnh shell)
 cần gõ lại tên đối tượng và đăng nhập trong 10 phút gần nhất, đọc từ claim `amr` của access
