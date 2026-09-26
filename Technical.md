@@ -60,7 +60,13 @@ cache. `lib/wordlist/` và `lib/auth/` ghi theo từng người dùng, không ba
 
 Một EC2 `t4g.medium` tại `ap-northeast-2`, không mở cổng vào công khai, chỉ vào qua SSM
 Session Manager. CloudFront đứng trước Envoy qua VPC origin, một CloudFront Function ở lớp
-viewer-request chỉ cho qua `/auth/v1/` và `/rest/v1/`, còn lại trả 403.
+viewer-request chỉ cho qua `/auth/v1/`, `/rest/v1/` và `/ai/v1/`, còn lại trả 403.
+
+Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI. Envoy chuyển
+`/ai/v1/` tới API `/v1/` của nó, nơi 9router tự kiểm API key. Dashboard của 9router chỉ nghe
+trên loopback của host, mở bằng `infra/supabase/bin/router-tunnel.ps1`. Dữ liệu của nó, gồm
+token đăng nhập provider, nằm ở `/opt/zhesen/9router`, ngoài bản dump hằng đêm. Postgres có
+`/dev/shm` 256 MB (`shm_size`), vì mức 64 MB mặc định làm hash join song song lỗi.
 
 ![Kiến trúc AWS](images/aws-architecture.png)
 
@@ -255,15 +261,35 @@ subscription tới `/api/alerts/sns`; route kiểm chữ ký SNS và chỉ nhậ
 Khôi phục chạy nền trên instance, tải bản dump từ S3 vào một database `restore_<ngày dump>_<giờ
 chạy>`, và từ chối khi đã có 2 bản như vậy, vì mỗi bản chiếm ổ đĩa bằng database thật.
 
+`/admin/secrets` liệt kê mọi key của dự án: nơi lưu (SSM, Vercel env hay cả hai và bên nào
+đang có hiệu lực), đã đặt hay chưa, version, ngày đổi và 4 ký tự cuối. Giá trị không nằm trong
+HTML của trang. Xem nguyên giá trị cần đăng nhập trong 10 phút, ghi audit `secret.reveal` trước
+khi đọc, rồi gửi cảnh báo, và tự ẩn sau 30 giây. Đổi key cần thêm gõ lại tên, ghi
+`secret.update` không kèm giá trị. Key trên instance đổi xong thì chạy `render-env.sh` và
+`docker compose up -d` cho đúng các service đọc biến đó (`INSTANCE_SERVICES`,
+`lib/admin/secrets.ts`). `postgres_password` đổi mật khẩu 12 role trong Postgres trước.
+`jwt_secret` ký lại anon key và service_role key, cập nhật anon key trên Vercel rồi redeploy,
+nên từ chối chạy khi chưa có `vercel_token`. Tham số String do Terraform quản lý chỉ hiện, không
+sửa, vì lần apply sau sẽ ghi đè.
+
 `/rescue` nằm ngoài matcher của `proxy.ts` và không gọi Supabase. Nó so khoá nhập vào với
 SecureString `/zhesen/prod/admin_rescue_secret` trong SSM, đặt cookie ký HMAC sống 30 phút, và
 chỉ cho xem trạng thái và bật máy.
 
 ## AI assistant
 
-Model key chỉ nằm phía server. Mọi lời gọi đi qua `POST /api/ai`. Năm task khai ở
-`lib/ai/tasks.ts`: `enrich`, `coach`, `suggest`, `tags`, `chat`. `aiConfig()` trả null là
-trạng thái hợp lệ: khi deploy không tới được router thì các nút AI biến mất thay vì hỏng.
+Model key chỉ nằm phía server. Mọi lời gọi đi qua `POST /api/ai`, và chỉ tài khoản email và
+mật khẩu được gọi: người khác nhận 401, còn `GET /api/ai` trả `enabled: false` để nút ẩn đi.
+Năm task khai ở `lib/ai/tasks.ts`: `enrich`, `coach`, `suggest`, `tags`, `chat`. `aiConfig()`
+trả null là trạng thái hợp lệ: khi deploy không tới được router thì các nút AI biến mất thay vì
+hỏng.
+
+Router là 9router trên EC2, gọi qua `https://<cloudfront>/ai/v1`. `lib/secrets.ts` đọc
+`ai_base_url`, `ai_api_key`, `ai_model`, key Azure và `revalidate_secret` từ SSM trong một lần
+gọi, cache 60 giây, và quay về Vercel env khi SSM thiếu tham số hoặc lỗi. `ai_model` là combo
+`zhesen` của 9router, chạy lần lượt `ag/gemini-3.8-flash`, `ag/gemini-3.8-flash-low`,
+`orca/deepseek/deepseek-v4-flash-free`, `kr/glm-5`, `ag/gpt-oss-120b-medium`; không có model
+Claude.
 
 Bản dịch cả đoạn trong ô tra cứu không đi qua đây. `POST /dictionary/translate`
 (`app/dictionary/translate/route.ts`) gọi thẳng Azure AI Translator qua

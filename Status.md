@@ -9,7 +9,8 @@ và ngược lại, đổi chỗ được, ghi nhớ theo trình duyệt. Dán c
 một ô thì tách ra tra từng từ, kèm bản dịch cả đoạn qua Azure AI Translator khi bản triển
 khai có cấu hình. Dưới hai ô là một dải từ thông dụng xoay vòng theo ngôn ngữ và dải từ
 người dùng vừa tra hoặc vừa lưu. Lưu từ vào wordlist; ôn lại theo lịch FSRS; luyện tập bằng
-sáu mode. Có một AI assistant tuỳ chọn, tắt được, tách riêng khỏi Azure Translator.
+sáu mode. Trợ lý AI chỉ mở cho tài khoản email và mật khẩu, gọi model qua 9router, một model
+router chạy trên EC2, và tách riêng khỏi Azure Translator.
 
 Chạy tại <https://zhesen-main.vercel.app>. Function và database cùng đặt ở Seoul. Mỗi lần push
 lên nhánh `master` là một bản deploy mới.
@@ -56,9 +57,9 @@ bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha 
 Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
 (issue #55). `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
 
-Ô tiếng Việt sang tiếng Anh chỉ tìm được entry có nghĩa tiếng Việt. 707.058 entry tiếng Anh
-chưa có, trong đó 59.833 là từ thông dụng, nên tra "người tham dự" không ra attendee (#75).
-Kết quả tìm kiếm và trang luyện tập vẫn phát bản ghi mà không có link ghi công (#29).
+Trong bài nghe chép, nút phát âm đọc to đáp án cho trình đọc màn hình, vì nhãn của nút chứa
+chính từ cần gõ (#76). Trang `/admin/secrets` chưa được owner bấm thử lần nào, và phần đổi
+`jwt_secret` cần Vercel token mới chạy được (#77).
 
 ## Đã sửa trong đợt 2026-09-18
 
@@ -161,6 +162,26 @@ từ loại, mỗi từ loại 5 nghĩa, nghĩa nào có câu ví dụ gắn s�
 phải gom dạng từ, từ liên quan chia tab, ngôn ngữ khác và ngữ pháp. 455 từ tiếng Trung lấy lại
 2.275 nghĩa bị bỏ sót lúc nạp CC-CEDICT, trong đó 水 giờ là "nước" (#52). Ngữ pháp tiếng Anh có
 thêm trình độ C1 với 16 điểm ngữ pháp và 75 câu ví dụ.
+
+**Đợt 2026-09-26, tối.** Ô tiếng Việt giờ tới được từ tiếng Anh chưa có nghĩa tiếng Việt
+(#75). Cụm từ hai âm tiết trở lên như "người tham dự" hiện thêm các entry của bản dịch máy
+Azure, ở đây là attendee, dưới nhãn "Dịch máy". Từ một âm tiết có dưới 3 kết quả thì dịch một
+lần cho mọi ngôn ngữ đích rồi tra thêm, nên "bàn" có thêm desk. Mọi chỗ phát bản ghi Wikimedia
+Commons, gồm trang một từ, sổ tay và các trang luyện tập, giờ có link "nguồn" (#29). Riêng bài
+nghe chép chỉ hiện link sau khi chấm, vì tên file chứa đáp án.
+
+Trợ lý AI chạy thật trên production. 9router cài trên EC2 cùng dữ liệu của owner, gồm các
+provider đã đăng nhập, và website gọi nó qua `/ai/v1/` sau CloudFront bằng một API key riêng.
+Model là combo `zhesen`: Gemini 3.8 Flash qua Antigravity, rồi lần lượt Gemini 3.8 Flash Low,
+DeepSeek V4 Flash bản miễn phí, GLM-5 và gpt-oss-120b khi model trước lỗi. Không dùng model
+Claude. Ba task thật trả JSON đúng khuôn trong 7 tới 9 giây. Chỉ tài khoản email và mật khẩu
+thấy nút trợ lý (`permanentUser`, `lib/auth/guard.ts`).
+
+Trang `/admin/secrets` liệt kê mọi key và secret của dự án, xem được nguyên giá trị và đổi được
+cả key hạ tầng. Xem cần đăng nhập trong 10 phút gần nhất, đổi cần gõ lại tên key, và cả hai
+ghi audit log trước khi làm. Key của Azure và 9router nằm trong SSM Parameter Store, đổi xong
+có hiệu lực sau tối đa 60 giây mà không cần deploy lại. Container database có 256 MB shared
+memory thay vì 64 MB, sau khi một query thống kê lớn lỗi vì thiếu.
 
 ## Hai kết quả đo rồi bỏ
 
