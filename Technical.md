@@ -231,8 +231,8 @@ SSM chỉ trả về 24.000 ký tự đầu của mỗi luồng output, nên k�
 Thao tác làm gián đoạn hoặc chạy lệnh tuỳ ý (tắt, khởi động lại, SQL được ghi, lệnh shell)
 cần gõ lại tên đối tượng và đăng nhập trong 10 phút gần nhất, đọc từ claim `amr` của access
 token. SQL chỉ đọc và khôi phục bản dump chỉ cần lần đăng nhập gần đây. Route ghi một dòng
-`admin_audit` qua `admin.record` trước khi làm, không ghi được thì không làm, rồi gửi email qua
-SNS topic `zhesen-alerts`. Bật máy khi database đã tắt là việc của `/rescue`.
+`admin_audit` qua `admin.record` trước khi làm, không ghi được thì không làm, rồi gửi cảnh báo
+tới Slack hoặc Telegram. Bật máy khi database đã tắt là việc của `/rescue`.
 
 Change type trên `/admin/infra` stop instance, đổi type trong 4 loại t4g.small tới t4g.xlarge
 rồi start lại, gián đoạn khoảng 2 tới 3 phút. Giá mỗi loại lấy từ AWS Pricing API, cache 24
