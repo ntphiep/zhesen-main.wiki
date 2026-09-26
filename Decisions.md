@@ -48,9 +48,10 @@ Supabase Pro 25 USD.
 
 ---
 
-## 2. Chuyển 699 file phát âm khỏi Wikimedia, nhưng chỉ sau phần ghi công tác giả
+## 2. Chuyển file phát âm khỏi Wikimedia, nhưng chỉ sau phần ghi công tác giả
 
-Nghiên cứu 2026-09-17. Trạng thái: **đã kết luận, chưa làm gì.**
+Nghiên cứu 2026-09-17, cập nhật 2026-09-26. Trạng thái: **bước 1 đã làm trên trang một từ,
+bước 2 và 3 chưa làm.**
 
 App đang hotlink thẳng vào `upload.wikimedia.org`. Chuyển sang S3 `ap-northeast-2` đặt sau
 CloudFront nhanh hơn rõ rệt, nhưng nó biến zhesen từ bên nhúng thành bên phân phối lại, nên
@@ -72,11 +73,18 @@ thứ quyết định.
   hiện không hiển thị dòng ghi công nào. Cột `lex.pronunciations.attribution` đã có sẵn từ
   migration `0003` nhưng không chỗ nào đọc nó.
 
-Thứ tự làm, bước một là bắt buộc và đắt nhất:
+Bước 1 đã làm theo cách rẻ hơn dự tính. Sau khi nạp đủ tiếng Anh, số bản ghi tăng từ 699 lên
+96.765, nên gọi Commons API cho từng file không còn hợp lý. Mỗi bản ghi trên trang một từ có
+link "nguồn" tới trang file trên Wikimedia Commons, nơi ghi tác giả và giấy phép. CC BY-SA 4.0
+mục 3(a)(2) chấp nhận ghi công bằng một link tới nguồn chứa thông tin đó
+([legalcode](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)). Kết quả tìm kiếm
+và trang luyện tập chưa có link này (issue #29).
+
+Thứ tự làm, bước một là bắt buộc:
 
 ```mermaid
 graph TD
-  A["1. Lấy Artist và LicenseShortName<br/>từ Commons API cho 699 file<br/>hiện dòng ghi công trong UI"] --> B["2. Copy file sang S3 ap-northeast-2<br/>dựng CloudFront distribution"]
+  A["1. Link tới trang file trên Commons<br/>ở mỗi bản ghi: trang một từ đã có,<br/>tìm kiếm và luyện tập chưa"] --> B["2. Copy file sang S3 ap-northeast-2<br/>dựng CloudFront distribution"]
   B --> C["3. Migration ghi lại audio_url<br/>đổi media-src trong next.config.ts"]
   A -.->|"nếu không làm bước 1"| X["Giữ nguyên Wikimedia"]
   style A fill:#fff3cd,stroke:#b8860b
