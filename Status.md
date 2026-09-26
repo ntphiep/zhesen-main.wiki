@@ -183,6 +183,17 @@ ghi audit log trước khi làm. Key của Azure và 9router nằm trong SSM Par
 có hiệu lực sau tối đa 60 giây mà không cần deploy lại. Container database có 256 MB shared
 memory thay vì 64 MB, sau khi một query thống kê lớn lỗi vì thiếu.
 
+Lý thuyết tiếng Anh có thêm khối "Luyện thi TOEIC" tại `/theory/en/toeic`, đứng trước khối Từ vựng:
+
+| Phần | Nội dung |
+| --- | --- |
+| Cấu trúc đề và điểm | 7 part, số câu, thời gian, thang 10 tới 990, mốc CEFR, lấy từ cẩm nang thí sinh và đề mẫu của ETS |
+| Từng part | Mẹo làm bài và bẫy hay gặp cho Part 1 tới Part 7 |
+| Ngữ pháp và paraphrase | 12 điểm ngữ pháp hay ra ở Part 5 và 6, 11 điểm nối sang bài ngữ pháp có sẵn, 20 cặp câu viết lại |
+| Từ vựng | 152 từ theo 12 chủ đề công sở, mỗi từ mở trang từ điển để nghe và lưu vào sổ tay |
+| Luyện tập | 30 câu Part 5 tự viết, chấm ngay, có giải thích và bản dịch |
+| Ôn và ngày thi | Phân bổ thời gian, lộ trình theo mục tiêu điểm, tuần cuối, quy định phòng thi, tóm tắt Speaking và Writing |
+
 ## Hai kết quả đo rồi bỏ
 
 Ghi lại để không ai thử lại.
