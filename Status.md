@@ -132,7 +132,7 @@ Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profi
 | --- | --- | --- |
 | Observe | Overview | Trạng thái 5 thành phần, KPI (users, entries, database size, AWS cost tháng này), sơ đồ kiến trúc Vercel, AWS region, VPC, EC2, phiên bản stack |
 | Observe | Monitor | Postgres mỗi 10 giây, server và container mỗi 5 giây, biểu đồ 24 giờ và 7 ngày, query chậm, alarm, log container |
-| Observe | Containers | Từng container trên EC2 mỗi 5 giây: CPU, memory, network, disk, PIDs, port, mount, healthcheck gần nhất, biểu đồ 1 giờ, log, restart |
+| Observe | Containers | Từng container trên EC2 mỗi 5 giây: vai trò của nó, image, CPU kèm biểu đồ 1 giờ, memory so với giới hạn, log, restart; port, mount và healthcheck gần nhất nằm trong Details |
 | Observe | Database | ERD và danh sách bảng theo schema, mở dòng để xem cột; SQL chỉ đọc hoặc được ghi; restore bản dump ra database riêng |
 | Operate | Infrastructure | Thông tin EC2, đổi instance type, start, stop, reboot, backup, shell, bảng AWS services kèm chi phí từng service, cấu hình cảnh báo Slack hoặc Telegram |
 | Operate | Users | Danh sách account, xoá, gộp |
