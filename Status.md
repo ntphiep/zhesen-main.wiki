@@ -16,13 +16,17 @@ lên nhánh `master` là một bản deploy mới.
 
 | Dữ liệu | Số lượng |
 | --- | --- |
-| Entry | 36.361 |
-| Sense | 183.526 |
-| Sense tiếng Anh có nghĩa tiếng Việt | 109.182 trên 146.071 |
-| Câu ví dụ | 144.997 |
-| File phát âm | 699 |
-| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 186.430 |
-| Dung lượng database | Tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
+| Entry | 783.019: tiếng Anh 767.662, Tây Ban Nha 11.312, Trung 4.045 |
+| Sense | 1.156.623 |
+| Sense tiếng Anh có nghĩa tiếng Việt | 145.975 trên 1.116.893 |
+| Câu ví dụ | 836.053 |
+| File phát âm | 96.768 |
+| Liên kết giữa các từ (`lex.lex_relations`) | 2.365.679, trong đó 2.144.448 trỏ tới một entry có trong từ điển |
+| Dạng biến đổi của từ (`lex.inflections`) | 1.295.002 |
+| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 249.668 |
+| Dung lượng database | 2.138 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
+
+Đếm bằng [`scripts/status-counts.sql`](scripts/status-counts.sql) trên database production.
 
 ## Latency, đo từ Hà Nội 2026-09-18
 
@@ -52,6 +56,10 @@ bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha 
 Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
 (issue #55). `zh:水` chưa có sense "nước" nào, không riêng gì thiếu nghĩa tiếng Việt (#52).
 `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
+
+Ô tiếng Việt sang tiếng Anh chỉ tìm được entry có nghĩa tiếng Việt. 707.058 entry tiếng Anh
+chưa có, trong đó 59.833 là từ thông dụng, nên tra "người tham dự" không ra attendee (#75).
+Kết quả tìm kiếm và trang luyện tập vẫn phát bản ghi mà không có link ghi công (#29).
 
 ## Đã sửa trong đợt 2026-09-18
 
@@ -133,6 +141,21 @@ Bảng điều khiển quản trị chỉ chủ sở hữu vào được (`profi
 
 `/rescue` bật lại server bằng khoá cứu hộ khi database đã tắt. Cảnh báo Slack hoặc Telegram
 chưa gửi thử lần nào vì owner chưa lưu kênh nào (#74).
+
+**Đợt 2026-09-26.** Toàn bộ phần tiếng Anh của bản dump Wiktionary đã lên production: entry
+tiếng Anh tăng từ 21.004 lên 767.662, gồm từ đơn, cụm từ, thành ngữ và tên riêng (issue #36).
+Các từ tiếng Anh nối với nhau qua 2,35 triệu liên kết, trong đó Open English WordNet thêm ba nhóm mới
+trên trang một từ: khái niệm rộng hơn, khái niệm hẹp hơn và cùng nhóm. Nghĩa tiếng Việt do
+người viết giữ đủ 16.313 trên 16.313, và 445 từ trong sổ tay vẫn trỏ đúng entry. Từ hiếm chưa
+có nghĩa tiếng Việt thì hiện định nghĩa tiếng Anh, không dịch máy.
+
+Bản ghi phát âm tiếng Anh tăng từ 696 lên 96.765, gồm cả giọng Úc và bản ghi của Lingua Libre,
+một dự án thu âm cộng đồng (issue #40). Mỗi bản ghi trên trang một từ có link "nguồn" tới trang
+file trên Wikimedia Commons, nơi ghi tác giả và giấy phép (issue #29). Trình độ CEFR có trên
+37.196 entry tiếng Anh: 13.150 theo danh sách CEFR có sẵn, phần còn lại ước lượng theo tần suất
+(issue #39). Mục "Cụm từ chứa từ này" giờ xếp cụm quen thuộc lên đầu, như "let the cat out of
+the bag" cho cat, và dòng "Dạng gốc của" không còn ghi give là dạng của gyve hay water là
+dạng của this (#73).
 
 ## Hai kết quả đo rồi bỏ
 
