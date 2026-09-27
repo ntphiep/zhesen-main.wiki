@@ -1,6 +1,6 @@
 # Status
 
-Cập nhật 2026-09-26. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-09-27. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
@@ -56,6 +56,10 @@ Một sense sâu, không liên quan, có thể chen vào kết quả đúng: tra
 bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha dưới ô tra lẫn cả từ tiếng
 Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
 (issue #55). `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
+
+Bài "Kiểm tra" có thể đưa ra hai đáp án chỉ khác nhau dấu chấm cuối, như "Nước." và "Nước",
+nên người học không phân biệt được đáp án đúng (#78). Hai nghĩa lệch nhau vì nghĩa tiếng Việt
+chỗ có, chỗ không có dấu chấm cuối (#51).
 
 ## Đã sửa trong đợt 2026-09-18
 
@@ -117,7 +121,7 @@ cột vào mép trái để từ vẫn nằm trong tầm nhìn khi cuộn ngang.
 ghim, vì ba cột ghim chiếm 524 px trong khi màn hình 390 px chỉ có 342 px nội dung. Mọi lựa
 chọn nhớ theo trình duyệt (issue #61).
 
-Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo hệ thống, nhớ theo trình duyệt và
+Trang tài khoản có nút chọn giao diện Sáng, Tối hoặc Theo máy, nhớ theo trình duyệt và
 áp trước khi trang vẽ ra, đo trên 31 lượt tải trang không lượt nào nháy sai màu. Trang cũng
 hiện tiến độ ôn tập và cho tải toàn bộ sổ tay về máy dạng CSV hoặc Anki TSV (issue #60).
 
@@ -189,6 +193,16 @@ Lý thuyết tiếng Anh có thêm khối "Luyện thi TOEIC" tại `/theory/en/
 | Từ vựng | 152 từ theo 12 chủ đề công sở, mỗi từ mở trang từ điển để nghe và lưu vào sổ tay |
 | Luyện tập | 30 câu Part 5 tự viết, chấm ngay, có giải thích và bản dịch |
 | Ôn và ngày thi | Phân bổ thời gian, lộ trình theo mục tiêu điểm, tuần cuối, quy định phòng thi, tóm tắt Speaking và Writing |
+
+**Chữ trên giao diện, 2026-09-26.** Mọi chữ tiếng Việt người học thấy, trừ khu admin, được viết
+lại theo giọng tối giản mà owner chọn: không xưng hô, không giải thích, chỉ nói việc vừa xảy ra
+và việc làm tiếp, như "Chưa lưu được. Thử lại." (#68). Luật viết và bảng thuật ngữ nằm trong
+repo, và một test chặn câu sai luật trước khi deploy. Sổ tay, luyện tập và trang tài khoản đã
+được kiểm tra trên production bằng một tài khoản thử, ở cỡ màn hình máy tính và điện thoại.
+
+Lưu từ không còn tự tạo tài khoản ẩn danh, vì tài khoản đó chỉ nằm trong cookie của một trình
+duyệt và mất theo cookie. Lưu từ giờ cần tài khoản email. Tài khoản ẩn danh có từ trước vẫn dùng
+được và gắn email được mà giữ nguyên sổ tay, chi tiết ở [Technical](Technical).
 
 ## Hai kết quả đo rồi bỏ
 
