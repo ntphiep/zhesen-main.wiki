@@ -10,12 +10,12 @@ thuẫn thì code đúng.
 | Next.js | 16.3.5 | App Router, Server Component mặc định |
 | React | 19.3.0 | |
 | TypeScript | 5.9.3 | `strict`, không dùng `any` |
-| Tailwind CSS | 4.3.1 | Cấu hình nằm trong `app/globals.css`, không có `tailwind.config.js` |
-| Zod | 4.6.2 | Mọi dữ liệu từ Supabase đi qua `.parse()` |
+| Tailwind CSS | 4.3.3 | Cấu hình nằm trong `app/globals.css`, không có `tailwind.config.js` |
+| Zod | 4.6.5 | Mọi dữ liệu từ Supabase đi qua `.parse()` |
 | ts-fsrs | 5.4.2 | Thuật toán lên lịch ôn tập |
 | @supabase/ssr | 0.12.7 | Client cho server và cho browser tách riêng |
-| Vitest | 4.1.9 | 115 file test, 848 test |
-| ESLint | 9.39.4 | |
+| Vitest | 5.0.1 | 140 file test, 1.107 test |
+| ESLint | 9.39.5 | |
 
 Hosting là Vercel, function pin ở `icn1` Seoul. Database là Supabase tự host trên một EC2 tại
 `ap-northeast-2` Seoul sau CloudFront, cutover ngày 2026-09-23 từ gói Free của Supabase Cloud
@@ -62,11 +62,12 @@ Một EC2 `t4g.medium` tại `ap-northeast-2`, không mở cổng vào công kha
 Session Manager. CloudFront đứng trước Envoy qua VPC origin, một CloudFront Function ở lớp
 viewer-request chỉ cho qua `/auth/v1/`, `/rest/v1/` và `/ai/v1/`, còn lại trả 403.
 
-Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI và là router duy
-nhất của owner. Envoy chuyển `/ai/v1/` tới API `/v1/` của nó, nơi 9router tự kiểm API key.
-Dashboard của 9router có CloudFront distribution riêng (`terraform output router_url`), nối
-thẳng tới cổng 20128 qua một VPC origin thứ hai, và chỉ có màn hình đăng nhập của 9router
-chắn trước. Mật khẩu dashboard nằm ở SSM `/zhesen/prod/router_password`. Mỗi lần container khởi động, entrypoint xoá mật khẩu mà 9router
+Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI. 9router trên máy
+`as-p33` của owner vẫn chạy riêng, và website không gọi tới nó. Envoy chuyển `/ai/v1/` tới API
+`/v1/` của container, nơi 9router tự kiểm API key. Dashboard của 9router có CloudFront
+distribution riêng (`terraform output router_url`), nối thẳng tới cổng 20128 qua một VPC origin
+thứ hai, và chỉ có màn hình đăng nhập của 9router chắn trước. Mật khẩu dashboard nằm ở SSM
+`/zhesen/prod/router_password`. Mỗi lần container khởi động, entrypoint xoá mật khẩu mà 9router
 tự lưu, nên mật khẩu trong SSM luôn là mật khẩu đúng. Postgres có `/dev/shm` 256 MB
 (`shm_size`), vì mức 64 MB mặc định làm hash join song song lỗi.
 
