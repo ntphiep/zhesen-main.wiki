@@ -65,16 +65,14 @@ viewer-request chỉ cho qua `/auth/v1/`, `/rest/v1/` và `/ai/v1/`, còn lại 
 Instance chạy thêm container `zhesen-9router`, model router của trợ lý AI và là router duy
 nhất của owner. Envoy chuyển `/ai/v1/` tới API `/v1/` của nó, nơi 9router tự kiểm API key.
 Dashboard của 9router có CloudFront distribution riêng (`terraform output router_url`), nối
-thẳng tới cổng 20128 qua một VPC origin thứ hai. Một CloudFront Function trả 403 cho mọi
-request không mang cookie do chính nó cấp. Nó chỉ cấp cookie đó, hạn 12 giờ, cho link ký HMAC
-hạn 5 phút mà trang `/admin/router` phát. Mật khẩu dashboard nằm ở SSM
-`/zhesen/prod/router_password`. Mỗi lần container khởi động, entrypoint xoá mật khẩu mà 9router
+thẳng tới cổng 20128 qua một VPC origin thứ hai, và chỉ có màn hình đăng nhập của 9router
+chắn trước. Mật khẩu dashboard nằm ở SSM `/zhesen/prod/router_password`. Mỗi lần container khởi động, entrypoint xoá mật khẩu mà 9router
 tự lưu, nên mật khẩu trong SSM luôn là mật khẩu đúng. Postgres có `/dev/shm` 256 MB
 (`shm_size`), vì mức 64 MB mặc định làm hash join song song lỗi.
 
 | Việc | Cách làm |
 | --- | --- |
-| Mở dashboard 9router | Vào `/admin/router`, bấm Open dashboard, chép mật khẩu hiện ra rồi mở link. Khi app không dùng được: chạy `pwsh infra/supabase/bin/router-tunnel.ps1`, giữ cửa sổ đó mở, rồi vào `http://localhost:20128/dashboard`. |
+| Mở dashboard 9router | Vào `/admin/router`, chép mật khẩu rồi mở link. Trang này cũng liệt kê các model trong combo mà trợ lý AI dùng. Khi app không dùng được: chạy `pwsh infra/supabase/bin/router-tunnel.ps1`, giữ cửa sổ đó mở, rồi vào `http://localhost:20128/dashboard`. |
 | Đổi mật khẩu dashboard | Sửa `router_password` trên `/admin/secrets`. Trang ghi SSM, render lại `.env` và tạo lại container `zhesen-9router`. Mật khẩu đặt trong trang Settings của 9router mất ở lần khởi động sau. |
 | Nối client kiểu OpenAI (Cursor, Hermes) | Base URL `https://dzt4vtlz9hm79.cloudfront.net/ai/v1`, API key lấy ở mục API Keys của dashboard. |
 | Nối client kiểu Anthropic (Claude Code) | `ANTHROPIC_BASE_URL=https://dzt4vtlz9hm79.cloudfront.net/ai`, cùng API key. |

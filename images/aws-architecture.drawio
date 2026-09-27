@@ -121,7 +121,7 @@
           <mxGeometry x="520" y="450" width="200" height="70" as="geometry" />
         </mxCell>
 
-        <mxCell id="cf_router_note" value="chỉ cho qua link hạn 5 phút từ /admin/router, rồi cookie 12 giờ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1">
+        <mxCell id="cf_router_note" value="chỉ có màn hình đăng nhập của 9router chắn trước" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1">
           <mxGeometry x="520" y="530" width="200" height="40" as="geometry" />
         </mxCell>
 

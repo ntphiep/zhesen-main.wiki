@@ -228,11 +228,10 @@ hạn mức hồi phục (khoảng 4.000 entry một ngày), duyệt một model
 Translator riêng cho phần dịch câu ví dụ.
 
 Trang admin có thêm mục 9router (`/admin/router`) để mở dashboard của 9router trên EC2 mà không
-cần SSM tunnel. Trang đòi đăng nhập trong 10 phút gần nhất, ghi audit log và gửi cảnh báo, rồi
-hiện mật khẩu dashboard cùng một link hạn 5 phút. Domain của dashboard trả 403 cho mọi request
-không đi qua link đó. Mật khẩu đổi được trên `/admin/secrets` và có hiệu lực khi container khởi
-động lại. Đã kiểm tra trên production: mở link, đăng nhập, xem Providers, đổi mật khẩu rồi đăng
-nhập bằng mật khẩu mới, và trợ lý AI vẫn trả lời.
+cần SSM tunnel. Trang hiện link và mật khẩu dashboard, cùng combo `zhesen` và 5 model trong đó
+mà mọi task của trợ lý AI dùng. Dashboard chỉ có màn hình đăng nhập của 9router chắn trước. Mật
+khẩu đổi được trên `/admin/secrets` và có hiệu lực khi container khởi động lại. Đã kiểm tra trên
+production: mở link, đăng nhập bằng mật khẩu trên trang, và danh sách model khớp dashboard.
 
 ## Hai kết quả đo rồi bỏ
 
