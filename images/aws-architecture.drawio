@@ -17,7 +17,7 @@
           <mxGeometry x="520" y="255" width="200" height="70" as="geometry" />
         </mxCell>
 
-        <mxCell id="cf_note" value="chỉ cho qua /auth/v1/* và /rest/v1/*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1">
+        <mxCell id="cf_note" value="chỉ cho qua /auth/v1/*, /rest/v1/* và /ai/v1/*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1">
           <mxGeometry x="520" y="335" width="200" height="40" as="geometry" />
         </mxCell>
 
@@ -49,16 +49,8 @@
           <mxGeometry x="1030" y="430" width="300" height="70" as="geometry" />
         </mxCell>
 
-        <mxCell id="ses" value="SES (SMTP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1560" y="40" width="220" height="70" as="geometry" />
-        </mxCell>
-
         <mxCell id="s3" value="S3 zhesen-db-backups" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="1560" y="170" width="220" height="70" as="geometry" />
-        </mxCell>
-
-        <mxCell id="ebs" value="EBS snapshot (DLM, giữ 7 ngày)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1560" y="300" width="220" height="70" as="geometry" />
         </mxCell>
 
         <mxCell id="ssm" value="SSM Parameter Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
@@ -109,16 +101,8 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <mxCell id="e10" value="email xác nhận, đặt lại mật khẩu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gotrue" target="ses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e11" value="pg_dump hằng ngày 03:30 UTC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;dashed=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="postgres" target="s3">
+        <mxCell id="e11" value="pg_dump, 9router&lt;br&gt;03:30 UTC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;dashed=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="postgres" target="s3">
           <mxGeometry x="0.8" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
-        </mxCell>
-
-        <mxCell id="e12" value="EBS snapshot 03:00 UTC" style="labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;dashed=1;exitX=1;exitY=0.527;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ec2" target="ebs">
-          <mxGeometry x="-0.35" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
         <mxCell id="e13" value="secret khi khởi động" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.759;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ssm" target="ec2">
@@ -126,6 +110,30 @@
         </mxCell>
 
         <mxCell id="e14" value="RAM, disk, status check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;dashed=1;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2" target="cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="router" value="9router (model router, cổng 20128)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#888888;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="360" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cf_router" value="CloudFront 9router (HTTPS, d1my4std1egj45.cloudfront.net)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="520" y="450" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cf_router_note" value="chỉ cho qua link hạn 5 phút từ /admin/router, rồi cookie 12 giờ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1">
+          <mxGeometry x="520" y="530" width="200" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e15" value="/ai/v1/" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.267;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="envoy" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e16" value="dashboard 9router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="browser" target="cf_router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e17" value="HTTP 20128 qua VPC origin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;endArrow=block;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cf_router" target="router">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
