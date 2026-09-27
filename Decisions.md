@@ -69,9 +69,9 @@ thứ quyết định.
 
 - **Latency.** CloudFront phục vụ từ PoP Hà Nội, nhanh hơn Wikimedia 379 ms khi file nguội.
   Trạng thái nguội mới là thường gặp: 20 trên 25 file đo được `age = 0`.
-- **Giấy phép.** 647 trên 699 file có `AttributionRequired = true` theo Commons API, và app
-  hiện không hiển thị dòng ghi công nào. Cột `lex.pronunciations.attribution` đã có sẵn từ
-  migration `0003` nhưng không chỗ nào đọc nó.
+- **Giấy phép.** 647 trên 699 file có `AttributionRequired = true` theo Commons API, nên phải
+  ghi công trước khi phân phối lại. Cột `lex.pronunciations.attribution` có từ migration `0003`
+  nhưng không chỗ nào đọc nó.
 
 Bước 1 đã làm theo cách rẻ hơn dự tính. Sau khi nạp đủ tiếng Anh, số bản ghi tăng từ 699 lên
 96.765, nên gọi Commons API cho từng file không còn hợp lý. Mọi chỗ phát bản ghi, gồm trang
