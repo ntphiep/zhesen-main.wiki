@@ -99,7 +99,7 @@ graph TD
 
 ## 3. Bố cục trang chi tiết từ
 
-Quyết định 2026-09-26. Trạng thái: **đang làm.** Bản vẽ ở
+Quyết định 2026-09-26, cập nhật 2026-09-27. Trạng thái: **đã làm.** Bản vẽ ở
 [Figma](https://www.figma.com/design/P1pMFlNe1BovvqyTE38Ilq), frame `A2 · Desktop 1440` và
 `A2 · Phone 390`; ba frame A, B, C phía trên là các hướng đã so trước khi chọn.
 
@@ -114,9 +114,16 @@ chứa từ này" lẫn "Từ cùng gốc". Ở 1440 px cột phải hết sớm
 | Cột phải | Dạng từ trên một dòng, Từ liên quan chia tab và bỏ mục trùng, Ngôn ngữ khác, Ngữ pháp, Trợ lý |
 | Điện thoại | Một cột: đầu trang, nghĩa, dạng từ, ví dụ, từ liên quan, ngôn ngữ khác, ngữ pháp, trợ lý |
 
-Trang rộng 1200 px thay vì 1024 (issue #50). Trỏ chuột, focus hoặc chạm vào một từ thì trang
-của từ đó được tải trước, và link hiện chấm chờ trong lúc tải. Không dùng khung chờ `loading.tsx`:
-khung đó làm từ không tồn tại trả mã 200 thay vì 404.
+Trang rộng 1296 px thay vì 1024 (issue #50, chỉ trang một từ). Trỏ chuột, focus hoặc chạm vào
+một từ thì trang của từ đó được tải trước, và link hiện chấm chờ trong lúc tải. Không dùng
+khung chờ `loading.tsx`: khung đó làm từ không tồn tại trả mã 200 thay vì 404.
+
+Bảng trên mô tả bố cục mặc định, giờ gọi là "Tổng quan". Trang có thêm nút chọn ba bố cục:
+Tổng quan, Song ngữ (từ và nghĩa tiếng Việt song song, không chia cột trái phải) và Cổ điển
+(bảng và mục theo thứ tự từ điển giấy). Lựa chọn nhớ theo trình duyệt
+(`components/lookup/WordLayouts.tsx`). Một bố cục thứ tư, "Nhiều cột", mở từ liên quan thành
+cột riêng cạnh trang, bị bỏ theo yêu cầu owner vì thừa so với ba bố cục kia; trình duyệt nào
+còn nhớ lựa chọn đó rơi về Tổng quan.
 
 Hai phần cần dữ liệu mới. "Nghĩa hay dùng nhất" đọc cột `lex.senses.sense_frequency`, trước
 nay để trống. "Ví dụ của chính nghĩa đó" đọc `lex.examples.sense_id`: câu từ Wiktionary đã có

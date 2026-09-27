@@ -19,7 +19,7 @@ lên nhánh `master` là một bản deploy mới.
 | --- | --- |
 | Entry | 783.019: tiếng Anh 767.662, Tây Ban Nha 11.312, Trung 4.045 |
 | Sense | 1.156.623 |
-| Sense tiếng Anh có nghĩa tiếng Việt | 145.975 trên 1.116.893 |
+| Sense tiếng Anh có nghĩa tiếng Việt | 146.147 trên 1.116.893 |
 | Câu ví dụ | 836.053 |
 | File phát âm | 96.768 |
 | Liên kết giữa các từ (`lex.lex_relations`) | 2.365.679, trong đó 2.144.448 trỏ tới một entry có trong từ điển |
@@ -203,6 +203,29 @@ repo, và một test chặn câu sai luật trước khi deploy. Sổ tay, luy�
 Lưu từ không còn tự tạo tài khoản ẩn danh, vì tài khoản đó chỉ nằm trong cookie của một trình
 duyệt và mất theo cookie. Lưu từ giờ cần tài khoản email. Tài khoản ẩn danh có từ trước vẫn dùng
 được và gắn email được mà giữ nguyên sổ tay, chi tiết ở [Technical](Technical).
+
+**Đợt 2026-09-27.** Trang một từ có thêm nút chọn ba bố cục: Tổng quan, Song ngữ và Cổ điển,
+chi tiết ở [Decisions](Decisions). `proper_noun` giờ gán nhãn "Danh từ riêng" thay vì rơi vào
+nhóm khác. Mục từ liên quan bỏ các dòng là tiêu đề mục Wiktionary hoặc trỏ chéo sang mục khác
+thay vì là một từ thật, như "Informal and slang terms" từng chen vào từ liên quan của take:
+2.003 dòng trên 1.805 entry bị lọc. Một dạng từ dùng chung cho cả danh từ và động từ giờ gọi
+tên theo từ loại đứng đầu mục từ, nên "takes" ở trang động từ ghi "Ngôi thứ ba số ít" thay vì
+"Số nhiều". Nghĩa đọc theo đúng thứ tự `sense_order`; trước đó một lần cập nhật nghĩa có thể
+đảo thứ tự PostgREST trả về, khiến mô tả trang của chicken bắt đầu bằng một nghĩa sâu.
+
+Trợ lý AI đã viết xong 3.965 trên 17.427 entry tiếng Anh trình độ A1-B2, xếp theo tần suất;
+13.462 entry còn lại chờ. 16.433 sense được xếp vào nhóm nghĩa chính (1 tới 5, cột
+`lex.senses.sense_frequency`), trang đã sắp theo cột này. 2.025 nghĩa tiếng Việt của các sense
+chính được viết: 172 nghĩa trước đó trống, 1.853 nghĩa được sửa lại. 18.391 câu ví dụ Tatoeba
+được gắn vào đúng sense (`lex.examples.sense_id`); 225 câu trong số đó có thêm bản dịch tiếng
+Việt. Mỗi lần ghi chỉ chạm dòng còn nguyên trạng thái trước khi sửa. Có script hoàn tác tại
+`s3://zhesen-infra-assets-014498663963/data-loads/enrich-a-3965-undo.sql`; bản dump đêm trước
+khi nạp nằm ở `s3://zhesen-db-backups-014498663963/postgres/postgres-20260927T033003Z.dump`.
+
+13.462 entry còn lại và bản dịch tiếng Việt cho câu ví dụ của toàn bộ entry bị chặn vì hạn mức
+Gemini miễn phí của AI router (`ag/gemini-3.8-flash`) báo hết quota. Owner cần chọn giữa chờ
+hạn mức hồi phục (khoảng 4.000 entry một ngày), duyệt một model trả phí, hoặc thêm key Azure
+Translator riêng cho phần dịch câu ví dụ.
 
 ## Hai kết quả đo rồi bỏ
 
