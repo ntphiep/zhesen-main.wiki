@@ -4,6 +4,7 @@
 - [Status](Status)
 - [Technical](Technical)
 - [Decisions](Decisions)
+- [Learner layer](Learner-layer)
 - [Working with Claude](Working-with-Claude)
 
 **Ngoài wiki**
