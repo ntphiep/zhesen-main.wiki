@@ -9,6 +9,7 @@ Chạy tại <https://zhesen-main.vercel.app>.
 | [Technical](Technical) | Stack nào, kiến trúc ra sao, database có gì |
 | [Decisions](Decisions) | Chuyển database sang AWS, hosting file phát âm, bố cục trang chi tiết từ |
 | [Learner layer](Learner-layer) | Lớp nghĩa do AI biên soạn trên trang một từ: 5 bảng, cách nạp và chạy pipeline |
+| [UI style](UI-style) | Màu, chữ, bố cục, animation và các luật owner đã chốt cho giao diện |
 | [Working with Claude](Working-with-Claude) | Cách giao việc cho Claude Code trên repo này |
 | [Bảng ZHESEN](https://github.com/users/ntphiep/projects/2) | Issue nào đang mở, đang làm cái nào |
 

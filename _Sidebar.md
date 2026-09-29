@@ -5,6 +5,7 @@
 - [Technical](Technical)
 - [Decisions](Decisions)
 - [Learner layer](Learner-layer)
+- [UI style](UI-style)
 - [Working with Claude](Working-with-Claude)
 
 **Ngoài wiki**
