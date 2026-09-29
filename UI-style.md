@@ -2,7 +2,16 @@
 
 Trang này ghi lại style của Zhesen: màu, chữ, khoảng cách, animation và các luật owner đã chốt. Mọi trang mới hoặc trang được làm lại theo style này. Người sửa UI bằng Claude Code đọc trang này trước. Việc đưa các trang còn lại sang style này nằm ở issue [#87](https://github.com/ntphiep/zhesen-main/issues/87).
 
-Header, footer và trang `/` (landing page và homepage khi đã đăng nhập, issue [#86](https://github.com/ntphiep/zhesen-main/issues/86)) đã dùng style này. Các trang khác vẫn dùng style đen trắng cũ.
+Các trang đã dùng style này:
+
+| Trang | Issue |
+| --- | --- |
+| Header, footer, trang `/` (landing page và homepage khi đã đăng nhập) | [#86](https://github.com/ntphiep/zhesen-main/issues/86) |
+| Trang Dịch `/dictionary` và trang chi tiết từ `/dictionary/<lang>/<id>` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+| Sổ tay `/wordlist` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+| Khu admin `/admin` và `/rescue` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+
+Các trang khác, như `/theory`, `/practice`, `/account`, `/login` và `/register`, vẫn dùng style đen trắng cũ.
 
 ## Luật owner đã chốt
 
@@ -37,11 +46,28 @@ Dải `--sea-*` giữ nguyên ở theme tối. Thứ gì phải đổi theo them
 | --- | --- | --- |
 | Khung trang | `--zs-bg`, `--zs-ink`, `--zs-soft`, `--zs-line`, `--zs-field`, `--zs-pen`, `--zs-chip` | Nền, chữ, chữ phụ, đường kẻ, ô nhập, link, chip |
 | Nút chính | `--zs-btn`, `--zs-btn-ink`, `--zs-btn-hover` | Sáng: chữ trắng trên `#0172b6`, hover `#023c85`. Tối: nút trắng chữ xanh |
+| Dấu tô | `--zs-mark`, `--zs-mark-ink` | Nền và chữ của phần được tô, như dạng từ bất quy tắc trên trang chi tiết từ |
 | Nền section | `--tint-1`, `--tint-2`, `--tint-3`, `--edge`, `--lift` | 3 mức nền pastel, viền thẻ, bóng đổ |
 | Ngôn ngữ | `--l-en`, `--l-zh`, `--l-es` và bản nhạt `--l-*-t` | Mỗi thứ tiếng một màu, dùng chung cho quả cầu và homepage |
 | Quả cầu | `--g-*` | Đại dương, đất liền, viền nước, Việt Nam, bóng đêm |
 
 Tailwind có sẵn class `bg-sea-50` tới `bg-sea-700`. Lưu ý là class `bg-white` và `text-white` của repo này đổi thành màu tối ở theme tối, nên chỗ cần trắng thật thì dùng token `--zs-*`.
+
+Bảng màu không có đỏ, nên trạng thái lỗi và thao tác xoá được đánh dấu bằng hình dạng:
+
+| Trạng thái | Cách vẽ | Mẫu |
+| --- | --- | --- |
+| Lỗi | Chữ màu ink kèm icon cảnh báo `aria-hidden`, giữ nguyên `role="alert"` nếu có | `components/search/ErrorLine.tsx`, `components/lookup/FeedbackButton.tsx` |
+| Nút xoá | Viền 1.5 px màu ink, nền trong suốt, tô đặc khi hover. Nút chính vẫn tô đặc màu xanh | `components/wordlist/Wordlist.module.css`, class `.danger` |
+| Link xoá trong dòng | Chữ màu ink có gạch chân, khác hẳn các link bên cạnh ngay cả khi chưa hover | `components/wordlist/Wordlist.module.css`, `.act[data-danger]` |
+
+Hai màu dùng để phân biệt hai thứ, như chấm chú thích hay trạng thái bật tắt, phải khác nhau ở cả hai theme. Ở theme tối `--zs-pen` là `--sea-300`, nên một cặp `--zs-pen` và `sea-300` khác nhau ở theme sáng sẽ trùng nhau ở theme tối.
+
+Không làm mờ chữ bằng hậu tố độ mờ trên token, như `text-(--zs-pen)/60`. Test `test/text-contrast.test.ts` chỉ bắt `text-black/<n>`, nên chữ mờ kiểu này lọt qua test. Dùng một token đặc đạt 4.5:1 ở cả hai theme.
+
+Trong một nhóm lựa chọn như `LayoutPicker`, bộ chọn chiều tra hay nút bật tắt ngôn ngữ, mục đang chọn tô đặc bằng `--zs-btn` với chữ `--zs-btn-ink`. Nền trắng trên nền pastel không đủ 3:1 để phân biệt mục đang chọn.
+
+Rule `:focus-visible` chỉ thêm outline, không đổi `border-radius`, để nút pill giữ hình khi được focus bằng bàn phím.
 
 Chữ nhỏ trên nền `#0cafd2` hoặc `#0090bf` phải màu đen. Chữ `#023c85` trên hai nền này dưới mức tương phản 4.5:1. Biến `--ink` của repo vẫn là đen, vì chữ độ mờ 55% bằng `#023c85` chỉ còn khoảng 3.2:1 và test tương phản `test/text-contrast.test.ts` sẽ fail.
 
@@ -49,8 +75,8 @@ Chữ nhỏ trên nền `#0cafd2` hoặc `#0090bf` phải màu đen. Chữ `#023
 
 | Font | Dùng cho | Khai báo |
 | --- | --- | --- |
-| Be Vietnam Pro 400, 600, 700, 800 | Header, footer, trang `/` | `app/layout.tsx`, class `font-ui` |
-| Newsreader | Từ tiếng Anh và tiếng Tây Ban Nha trên trang `/` | `components/home/fonts.ts`, chỉ preload ở `/` |
+| Be Vietnam Pro 400, 600, 700, 800 | Chữ giao diện của mọi trang đã làm lại | `app/layout.tsx`, class `font-ui` |
+| Newsreader | Từ tiếng Anh và tiếng Tây Ban Nha. Tiếng Tây Ban Nha in nghiêng | `components/home/fonts.ts` cho `/` và `/wordlist`; `components/lookup/fonts.ts` cho mọi trang dưới `/dictionary`, gắn ở `app/dictionary/layout.tsx` |
 | Serif có sẵn của máy | Chữ Hán | Không tải font, vì Noto Serif SC không có subset tiếng Trung để preload |
 | Geist | Phần thân các trang chưa làm lại | `app/layout.tsx` |
 
@@ -91,7 +117,7 @@ Luật chuyển động:
 
 ## Hình mẫu
 
-Owner duyệt các bản demo HTML ngày 2026-09-29. Ảnh dưới chụp bản đang chạy trên production.
+Owner duyệt các bản demo HTML ngày 2026-09-29. Ảnh dưới chụp bản build đọc database production.
 
 Landing page cho người chưa đăng nhập. Quả cầu quay, tô màu các nước nói từng thứ tiếng, và từ vừa tra bay từ Hà Nội tới từng nơi.
 
@@ -118,3 +144,15 @@ Homepage khi đã đăng nhập có 3 bố cục. Bàn học là mặc định.
 Ở 390 px mọi thứ xếp một cột.
 
 ![Landing page ở 390 px](images/ui-style/landing-hero-390.jpg)
+
+Trang Dịch. Mỗi chiều tra có một ô riêng, kết quả của từng thứ tiếng nằm trên nền pastel riêng.
+
+![Trang Dịch](images/ui-style/lookup.jpg)
+
+Trang chi tiết từ ở bố cục Tổng quan. Headword tiếng Anh dùng Newsreader, dạng bất quy tắc được tô bằng `--zs-mark`.
+
+![Trang chi tiết từ](images/ui-style/word-overview.jpg)
+
+Sổ tay ở chế độ lưới. Mỗi card có dải màu ngôn ngữ ở mép trái, nút xoá là link có gạch chân.
+
+![Sổ tay, chế độ lưới](images/ui-style/wordlist-grid.jpg)
