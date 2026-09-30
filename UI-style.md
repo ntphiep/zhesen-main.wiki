@@ -10,8 +10,11 @@ Các trang đã dùng style này:
 | Trang Dịch `/dictionary` và trang chi tiết từ `/dictionary/<lang>/<id>` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
 | Sổ tay `/wordlist` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
 | Khu admin `/admin` và `/rescue` | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+| Lý thuyết `/theory` và mọi trang con | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+| Luyện tập `/practice` và 6 chế độ luyện | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
+| `/account`, `/login`, `/register`, trang 404 và trang lỗi | [#87](https://github.com/ntphiep/zhesen-main/issues/87) |
 
-Các trang khác, như `/theory`, `/practice`, `/account`, `/login` và `/register`, vẫn dùng style đen trắng cũ.
+Mọi trang của Zhesen đã dùng style này. Tính năng mới cũng dùng style này, không cần owner duyệt lại giao diện.
 
 ## Luật owner đã chốt
 
@@ -23,6 +26,8 @@ Các trang khác, như `/theory`, `/practice`, `/account`, `/login` và `/regist
 | Trang cho người học không ghi số entry, licence hay cách đăng nhập | Owner |
 | Không có khối độn: dải kêu gọi cuối trang, câu trấn an, câu liệt kê tính năng, tiêu đề lặp lại nội dung | Owner |
 | Không viết cứng chi tiết dễ đổi khi Zhesen phát triển, như tên kỳ thi hay số lượng mục | Owner, 2026-09-29 |
+| Mọi tính năng mới theo style này: "sau này có dev feature/function mới thì cũng cứ áp dụng theo design style có sẵn là được" | Owner, 2026-09-30 |
+| Dùng đa dạng dải xanh, không chỉ 2 màu: "palette có khá nhiều màu xanh mà, sử dụng đa dạng lên". Hai đoạn chữ khác vai trò đặt cạnh nhau, như câu ví dụ và câu dịch, phải phân biệt được ngay | Owner, 2026-09-30 |
 | Copy tiếng Việt theo `.claude/rules/copy.md`: không "bạn", không "Hãy", dùng từ trong glossary | Owner, issue #68 |
 
 ## Màu
