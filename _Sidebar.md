@@ -6,6 +6,7 @@
 - [Decisions](Decisions)
 - [Learner layer](Learner-layer)
 - [UI style](UI-style)
+- [Growth](Growth)
 - [Working with Claude](Working-with-Claude)
 
 **Ngoài wiki**
