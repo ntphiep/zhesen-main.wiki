@@ -9,7 +9,7 @@ và ngược lại, đổi chỗ được, ghi nhớ theo trình duyệt. Dán c
 một ô thì tách ra tra từng từ, kèm bản dịch cả đoạn qua Azure AI Translator khi bản triển
 khai có cấu hình. Dưới hai ô là một dải từ thông dụng xoay vòng theo ngôn ngữ và dải từ
 người dùng vừa tra hoặc vừa lưu. Lưu từ vào wordlist; ôn lại theo lịch FSRS; luyện tập bằng
-sáu mode. Trợ lý AI chỉ mở cho tài khoản email và mật khẩu, gọi model qua 9router, một model
+11 mode. Trợ lý AI chỉ mở cho tài khoản email và mật khẩu, gọi model qua 9router, một model
 router chạy trên EC2, và tách riêng khỏi Azure Translator.
 
 Chạy tại <https://zhesen-main.vercel.app>. Function và database cùng đặt ở Seoul. Mỗi lần push
@@ -17,15 +17,17 @@ lên nhánh `master` là một bản deploy mới.
 
 | Dữ liệu | Số lượng |
 | --- | --- |
-| Entry | 963.759: tiếng Anh 820.374, Tây Ban Nha 128.565, Trung 14.820 |
-| Sense | 1.366.044 |
-| Sense tiếng Anh có nghĩa tiếng Việt | 1.160.904 trên 1.169.668 |
-| Câu ví dụ | 992.038 |
+| Entry | 965.179: tiếng Anh 821.803, Tây Ban Nha 128.565, Trung 14.811 |
+| Sense | 1.367.464 |
+| Sense tiếng Anh có nghĩa tiếng Việt | 1.162.388 trên 1.171.097 |
+| Câu ví dụ | 992.072 |
 | File phát âm | 116.917 |
-| Liên kết giữa các từ (`lex.lex_relations`) | 2.598.512, trong đó 2.368.108 trỏ tới một entry có trong từ điển |
+| Liên kết giữa các từ (`lex.lex_relations`) | 2.659.837, trong đó 2.429.433 trỏ tới một entry có trong từ điển |
+| Họ từ tiếng Anh (word family) | 59.362 liên kết cho 26.982 từ |
+| Phiên âm IPA ghép cho cụm từ tiếng Anh | 183.534 dòng cho 131.370 cụm |
 | Dạng biến đổi của từ (`lex.inflections`) | 3.601.068 |
-| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 422.098 |
-| Dung lượng database | 3.424 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
+| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 427.895 |
+| Dung lượng database | 3.600 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
 
 Đếm bằng [`scripts/status-counts.sql`](scripts/status-counts.sql) trên database production.
 
@@ -50,18 +52,13 @@ xuôi; hiện hai dòng nằm cùng một khoảng.
 
 Nguồn model miễn phí gần cạn. Ngày 2026-10-06, mỗi model được gọi thử một lần: 8 trên 791 model của 9router và 4 trên 794 model của OmniRoute trả lời. Batch làm giàu dữ liệu vì vậy chạy rất chậm cho tới khi quota hằng ngày hồi lại.
 
-Header tràn ngang trên màn hình hẹp: đo ở 360 px, thanh điều hướng rộng 450 px trong khung
-360 px, hai mục "Đăng nhập" và "Đăng ký" bị cắt mất (issue #5).
+## Đã làm trong đợt 2026-10-06
 
-Một sense sâu, không liên quan, có thể chen vào kết quả đúng: tra "con cá" trả về `fish` rồi
-`dull`, vì sense thứ 17 của `dull` là "câu cá bằng thòng lọng" và bản dịch máy của nó mở đầu
-bằng chữ "Cá" (issue #54). Dải "từ thông dụng" tiếng Tây Ban Nha dưới ô tra lẫn cả từ tiếng
-Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'es'` cho các dòng đó
-(issue #55). `zh:一个` vẫn còn "a; an;" tiếng Anh lẫn trong nghĩa tiếng Việt (#53).
-
-Bài "Kiểm tra" có thể đưa ra hai đáp án chỉ khác nhau dấu chấm cuối, như "Nước." và "Nước",
-nên người học không phân biệt được đáp án đúng (#78). Hai nghĩa lệch nhau vì nghĩa tiếng Việt
-chỗ có, chỗ không có dấu chấm cuối (#51).
+- **Cụm từ tiếng Anh.** 131.370 phrasal verb, idiom và cụm từ chưa có phiên âm nay có IPA giọng Anh và giọng Mỹ, ghép từ phiên âm của từng từ: "on the spot" đọc /ɒn ðə ˈspɒt/. Trợ từ của phrasal verb mang trọng âm chính, như /ˌɡɪv ˈʌp/.
+- **Sổ tay.** Mỗi mục ghi loại: từ, cụm động từ (phrasal verb), thành ngữ (idiom), kết hợp từ (collocation) hoặc cụm từ, và lọc được theo loại. Cột phát âm bỏ chữ "nguồn".
+- **Luyện tập.** Thêm 5 mode, xếp theo nhóm Nghe, Đọc, Viết: điền từ vào câu ví dụ, đọc IPA rồi gõ từ, gõ dạng từ (quá khứ, số nhiều, so sánh), nghe rồi chọn nghĩa, chọn trợ từ hoặc động từ còn thiếu trong cụm đã lưu. Mọi mode ghi vào lịch FSRS. Câu hỏi chọn nghĩa không còn đưa ra một phương án đúng thứ hai.
+- **Họ từ.** 26.982 từ tiếng Anh có họ từ lấy từ Open English WordNet (CC BY 4.0): decide có decision, decisive, decisively, indecisive. Họ từ đứng đầu khối "Họ từ" trên trang từ và hiện trong chi tiết từ của sổ tay.
+- **Đồng nghĩa, trái nghĩa.** 688.368 liên kết đồng nghĩa và trái nghĩa tiếng Anh được xếp hạng: cặp WordNet cũng công nhận đứng trước, rồi từ đơn, rồi từ thông dụng hơn. big mở đầu bằng great, large, huge thay cho consequential, broad, behemothic.
 
 ## Đã làm trong đợt 2026-10-05
 
