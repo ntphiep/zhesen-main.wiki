@@ -1,6 +1,6 @@
 # Status
 
-Cập nhật 2026-09-27. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-10-06. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
@@ -17,15 +17,15 @@ lên nhánh `master` là một bản deploy mới.
 
 | Dữ liệu | Số lượng |
 | --- | --- |
-| Entry | 783.019: tiếng Anh 767.662, Tây Ban Nha 11.312, Trung 4.045 |
-| Sense | 1.156.623 |
-| Sense tiếng Anh có nghĩa tiếng Việt | 146.147 trên 1.116.893 |
-| Câu ví dụ | 836.053 |
-| File phát âm | 96.768 |
-| Liên kết giữa các từ (`lex.lex_relations`) | 2.365.679, trong đó 2.144.448 trỏ tới một entry có trong từ điển |
-| Dạng biến đổi của từ (`lex.inflections`) | 1.295.002 |
-| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 249.668 |
-| Dung lượng database | 2.138 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
+| Entry | 963.759: tiếng Anh 820.374, Tây Ban Nha 128.565, Trung 14.820 |
+| Sense | 1.366.044 |
+| Sense tiếng Anh có nghĩa tiếng Việt | 1.160.904 trên 1.169.668 |
+| Câu ví dụ | 992.038 |
+| File phát âm | 116.917 |
+| Liên kết giữa các từ (`lex.lex_relations`) | 2.598.512, trong đó 2.368.108 trỏ tới một entry có trong từ điển |
+| Dạng biến đổi của từ (`lex.inflections`) | 3.601.068 |
+| Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 422.098 |
+| Dung lượng database | 3.424 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
 
 Đếm bằng [`scripts/status-counts.sql`](scripts/status-counts.sql) trên database production.
 
@@ -48,6 +48,8 @@ xuôi; hiện hai dòng nằm cùng một khoảng.
 
 ## Điểm yếu còn lại
 
+Nguồn model miễn phí gần cạn. Ngày 2026-10-06, mỗi model được gọi thử một lần: 8 trên 791 model của 9router và 4 trên 794 model của OmniRoute trả lời. Batch làm giàu dữ liệu vì vậy chạy rất chậm cho tới khi quota hằng ngày hồi lại.
+
 Header tràn ngang trên màn hình hẹp: đo ở 360 px, thanh điều hướng rộng 450 px trong khung
 360 px, hai mục "Đăng nhập" và "Đăng ký" bị cắt mất (issue #5).
 
@@ -60,6 +62,17 @@ Anh như "the" và "Idea" vào, vì bảng `lex.entries` gắn nhầm `lang = 'e
 Bài "Kiểm tra" có thể đưa ra hai đáp án chỉ khác nhau dấu chấm cuối, như "Nước." và "Nước",
 nên người học không phân biệt được đáp án đúng (#78). Hai nghĩa lệch nhau vì nghĩa tiếng Việt
 chỗ có, chỗ không có dấu chấm cuối (#51).
+
+## Đã làm trong đợt 2026-10-05
+
+- **Ôn tập.** Mỗi từ có hai trạng thái FSRS: "Nhớ ra" cho ôn, viết, nghe chép và nói, "Nhận ra" cho kiểm tra và ghép cặp. Từ mới đi qua learning step (bước học) 1 phút và 10 phút, và phiên ôn chờ đủ bước rồi mới hỏi lại.
+- **Ngày học.** Ngày học bắt đầu lúc 04:00 giờ Hà Nội, có giới hạn từ mới mỗi ngày. Từ đánh dấu "Đã biết" rời phiên ôn nhưng vẫn có trong các bài luyện khác.
+- **Nhắc ôn.** Trình duyệt nhận thông báo web push nhắc ôn mỗi ngày theo giờ người học chọn. Còn chờ kiểm tra trên điện thoại thật (#91).
+- **Tra từ.** Tra ngược từ tiếng Việt đưa từ người học mong đợi lên đầu: "nhà" trả house ở vị trí 2, trên 225 lượt đo có 37 lượt tốt hơn và 0 lượt kém đi (#98).
+- **TOEIC.** Mỗi chủ đề và mỗi Part của TOEIC có trang riêng (#93).
+- **Dữ liệu.** Trình độ và dạng biến đổi của từ được sửa. Số từ A1, mức CEFR thấp nhất, tăng từ 1.053 lên 1.105 với tiếng Tây Ban Nha và từ 1.058 lên 1.078 với tiếng Anh. Phrasal verb lấy trình độ theo động từ gốc.
+- **AI.** 14 learner layer (phần giải thích cho người học) do model Claude viết hoặc duyệt đã bị ẩn và đang được viết lại bằng model khác. Trợ lý AI lưu sẵn câu trả lời và giới hạn lượt dùng mỗi ngày.
+- **Hạ tầng.** OmniRoute, model router dự phòng, từng trả lỗi cho mọi lượt gọi vì bộ nhớ đệm file chạm giới hạn bộ nhớ. Một timer giải phóng bộ nhớ đệm đó mỗi phút, và combo dự phòng chuyển sang model miễn phí của OpenCode.
 
 ## Đã sửa trong đợt 2026-09-18
 
