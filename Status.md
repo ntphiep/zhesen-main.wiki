@@ -1,6 +1,6 @@
 # Status
 
-Cập nhật 2026-10-06. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
+Cập nhật 2026-10-08. Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2).
 
 ## Sản phẩm làm được gì
 
@@ -51,6 +51,13 @@ xuôi; hiện hai dòng nằm cùng một khoảng.
 ## Điểm yếu còn lại
 
 Nguồn model miễn phí gần cạn. Ngày 2026-10-06, mỗi model được gọi thử một lần: 8 trên 791 model của 9router và 4 trên 794 model của OmniRoute trả lời. Batch làm giàu dữ liệu vì vậy chạy rất chậm cho tới khi quota hằng ngày hồi lại.
+Vì cùng lý do, trang từ chưa có phần do AI viết: lỗi thường gặp, mẹo nhớ và cách dùng trong IELTS.
+
+## Đã làm trong đợt 2026-10-08
+
+- **Nguồn gốc từ.** Trang từ tiếng Anh có khối "Nguồn gốc" ở cả 6 bố cục: chuỗi từ tổ tiên, các thành phần cấu tạo, cách hình thành và từ song song. discretion đi từ Middle English discrecioun qua Old French discretion tới Late Latin discrētiō. 381.836 trên 498.522 entry có nguồn gốc (e36e9ae).
+- **Cách đọc.** Khối "Cách đọc" chỉ âm tiết mang trọng âm, nêu tối đa 4 mẹo cho âm tiếng Việt không có và link các từ đồng âm thông dụng: night hiện "Đọc giống knight". Từ đồng âm chỉ được giữ khi giọng Anh hoặc giọng Mỹ của hai từ trùng với âm đứng đầu, nên tent và tint không bị ghép (e36e9ae).
+- **Nhãn ngữ pháp.** Mỗi nghĩa có nhãn như đếm được, không đếm được, ngoại động từ, đi với to. 288.930 entry có nhãn, trên 399.667 nghĩa (e36e9ae).
 
 ## Đã làm trong đợt 2026-10-06
 
