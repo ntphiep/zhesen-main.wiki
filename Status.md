@@ -27,6 +27,8 @@ lên nhánh `master` là một bản deploy mới.
 | Phiên âm IPA ghép cho cụm từ tiếng Anh | 183.534 dòng cho 131.370 cụm |
 | Dạng biến đổi của từ (`lex.inflections`) | 3.601.068 |
 | Dòng trong chỉ mục tra ngược (`lex.gloss_terms`) | 427.895 |
+| Nguồn gốc và nhãn ngữ pháp từ Wiktionary (`lex.entry_notes`) | 498.522 entry tiếng Anh |
+| Cấu trúc câu của Oxford Learner's (`lex.entry_patterns`) | 1.136 entry, 6.082 cấu trúc, tính đến 2026-10-08. Service `zhesen-oxford-patterns` dịch sang tiếng Việt kèm một câu ví dụ, và tiếp tục điền khi service `zhesen-oxford` crawl thêm |
 | Dung lượng database | 3.600 MB, tự host trên AWS EC2 từ 2026-09-23, đĩa 30 GB (issue #57) |
 
 Đếm bằng [`scripts/status-counts.sql`](scripts/status-counts.sql) trên database production.
@@ -56,7 +58,9 @@ Vì cùng lý do, trang từ chưa có phần do AI viết: lỗi thường gặ
 ## Đã làm trong đợt 2026-10-08
 
 - **Nguồn gốc từ.** Trang từ tiếng Anh có khối "Nguồn gốc" ở cả 6 bố cục: chuỗi từ tổ tiên, các thành phần cấu tạo, cách hình thành và từ song song. discretion đi từ Middle English discrecioun qua Old French discretion tới Late Latin discrētiō. 381.836 trên 498.522 entry có nguồn gốc (e36e9ae).
-- **Cách đọc.** Khối "Cách đọc" chỉ âm tiết mang trọng âm, nêu tối đa 4 mẹo cho âm tiếng Việt không có và link các từ đồng âm thông dụng: night hiện "Đọc giống knight". Từ đồng âm chỉ được giữ khi giọng Anh hoặc giọng Mỹ của hai từ trùng với âm đứng đầu, nên tent và tint không bị ghép (e36e9ae).
+- **Trang từ.** Thuật ngữ ngữ pháp kèm tên tiếng Anh trong ngoặc, như "Cụm từ (phrase)". Bỏ các dòng ghi nguồn của nghĩa và khối "Cách đọc" (âm tiết). Thêm khối "Cấu trúc câu (sentence pattern)", như "accuse sb of sth", ở cả 6 bố cục (a999604, 0d27f27, 61a4a04).
+- **Nghĩa tiếng Việt.** 281.610 nghĩa tiếng Anh và tiếng Tây Ban Nha mất chữ "Một" Google dịch sát ở đầu: "Một người công chứng" thành "người công chứng". 53.986 nghĩa khác được viết lại công thức dịch sát: "Thuộc hoặc liên quan đến X" thành "liên quan đến X", "Chất lượng của sự X" thành "tính X", "Bất kỳ loài X nào" thành "các loài X". Bản sao lưu: `s3://zhesen-db-backups-014498663963/backups/senses_gloss_vi_mot_20261008.tsv.gz` và `senses_gloss_vi_style_20261008.tsv.gz`.
+- **Model router.** Token Harbor và B.AI của 9router chuyển sang provider có sẵn trong 9router, Token Harbor trả lời được. OmniRoute giữ image không có Chromium, vì image `-web` bị OOM kill khi chạy batch (2b1294f).
 - **Nhãn ngữ pháp.** Mỗi nghĩa có nhãn như đếm được, không đếm được, ngoại động từ, đi với to. 288.930 entry có nhãn, trên 399.667 nghĩa (e36e9ae).
 
 ## Đã làm trong đợt 2026-10-06
