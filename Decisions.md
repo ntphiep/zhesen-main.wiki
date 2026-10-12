@@ -1,6 +1,6 @@
 # Decisions
 
-Ba quyết định đã nghiên cứu xong: hai về hạ tầng, một về bố cục trang chi tiết từ. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
+Có 5 quyết định đã nghiên cứu. Mục 1 tới 3 đã chốt, gồm 2 về hạ tầng và 1 về bố cục trang chi tiết từ; mục 4 về Cloudflare và mục 5 về tên miền chờ owner quyết. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
 phần đã làm, và điều kiện phải xem lại.
 
 ---
@@ -44,7 +44,8 @@ còn database ở Seoul. `vercel.json` đã pin function về `icn1` Seoul. Kế
 database" hôm đó dựa trên dung lượng 383 MB còn chỗ; điều kiện xem lại là vượt 450 MB, đã tới.
 
 **Xem lại khi:** credit hết, dự kiến khoảng tháng 4 năm 2027. Lúc đó so tiền mặt cho EC2 với
-Supabase Pro 25 USD.
+Supabase Pro 25 USD. Cost Explorer ghi khoảng 38 USD/tháng trong 30 ngày tới 2026-10-08, nên
+credit có thể hết khoảng 2027-01-31 (suy luận); mục 4 so các phương án.
 
 ---
 
@@ -135,3 +136,68 @@ theo thứ tự cũ, ví dụ gom vào "Ví dụ khác".
 
 **Xem lại khi:** mở rộng bước dữ liệu ra C1, C2 hoặc sang tiếng Tây Ban Nha. Tiếng Tây Ban Nha
 hiện chưa có câu ví dụ nào.
+
+## 4. Cloudflare và nơi đặt hạ tầng sau khi hết credit AWS
+
+Nghiên cứu ngày 2026-10-13, đang chờ owner quyết. Chi tiết, script và số đo nằm ở file
+`1-cloudflare.md` trong folder `~/W/zhesen-docs/2026-10-research/` trên máy của owner.
+
+Không chuyển zhesen sang Cloudflare lúc này. Phần tốn tiền là backend: Postgres với PGroonga,
+GoTrue, PostgREST, 2 router AI và các batch job. Cloudflare không chạy được phần nào trong số
+đó. App đang miễn phí trên Vercel Hobby và AWS đang trả bằng credit, nên không sản phẩm
+Cloudflare nào làm hoá đơn hiện tại thấp hơn. Đo từ Việt Nam, cả 2 đều trả lời từ Hồng
+Kông hoặc Singapore, Cloudflare trong 135 tới 195 ms và Vercel trong 163 ms.
+
+Có 3 dịch vụ miễn phí của Cloudflare đáng dùng khi có tên miền. DNS quản lý tên miền ở chế độ
+DNS-only, vì Vercel khuyên không đặt reverse proxy phía trước. Tunnel kèm Access đóng dashboard
+của 9router và OmniRoute. Turnstile chống bot ở trang đăng ký.
+
+Trần ISR write của Hobby cạn sớm vì 2 lý do. Mỗi deployment có ISR cache riêng, tức cache trang đã render
+của Vercel, và CI deploy production 138 lần trong 30 ngày. Ở nhịp đó mỗi deploy chỉ còn chỗ
+render khoảng 241 trang trước khi cạn trần tháng. Một lượt crawl toàn bộ 213.089 URL
+trong sitemap tốn 4,3 tới 6,4 lần trần đó. Vì vậy gom deploy production còn 1 lần mỗi ngày,
+chặn crawler huấn luyện AI và đọc trang Usage trước khi nộp sitemap. Hobby cũng chỉ cho dùng
+phi thương mại, nên bán bất cứ thứ gì cần rời Hobby.
+
+| Phương án sau khi hết credit | USD/tháng | Giờ công | Được bán | 12 tháng, USD |
+| --- | --- | --- | --- | --- |
+| Giữ Hobby và EC2 như hiện tại | 38,00 | 0 | không | 342 |
+| Hobby và EC2 Savings Plan 1 năm | 25,29 | 0,5 tới 1 | không | 235 |
+| Vercel Pro và EC2 Savings Plan | 45,29 | 1 tới 2 | có | 483 |
+| Workers và EC2 Savings Plan | 30,38 | 16 tới 40 | có | 659 |
+| Hobby và OVH VPS-2 | 8,50 | 20 tới 44 | không | 512 |
+| `next start` và backend trên 1 OVH VPS-2, sau proxy Cloudflare | 8,50 | 30 tới 64 | có | 752 |
+| Như trên, trên Oracle Always Free A1 | 0 | 34 tới 74 | có | 720 |
+
+Tổng 12 tháng tính giờ công 10 USD/giờ và giả định credit còn 3 tháng. Khi credit hết, thử
+Oracle Always Free A1 một lần; không được thì chọn OVH VPS-2 sau khi xác nhận kỳ thanh toán.
+EC2 Savings Plan chỉ hợp khi owner chấp nhận cam kết 12 tháng. Khi bán, chọn Vercel Pro nếu
+backend còn ở EC2, hoặc tự chạy `next start` nếu backend đã sang VPS. Rời AWS phải viết lại
+phần admin, gồm 9 file và 1.642 dòng gọi AWS.
+
+Next.js 16.3.5 đang dùng dính lỗ hổng critical GHSA-vcvr-r3jv-pc5j, chạy code từ xa qua class
+`ImageResponse` của `next/og`, và 6 lỗ hổng khác. Bản 16.3.8 sửa cả 7 và là bản thấp nhất mà
+OpenNext, adapter chạy Next.js trên Workers, nhận.
+
+Xem lại khi owner đọc trang Billing, Credits của AWS, 6 tuần trước ngày credit hết, hoặc khi bắt
+đầu bán.
+
+## 5. Tên miền
+
+Nghiên cứu ngày 2026-10-13, đang chờ owner mua tên miền (issue #89). Chi tiết nằm ở file
+`2-ten-mien.md` trong cùng folder.
+
+Đăng ký zhesen.vn. Tên này còn trống ngày 2026-10-13 theo VNNIC, còn zhesen.com đã có chủ tới
+2027-03-10. Mua ở nhà đăng ký được VNNIC công nhận, giá gia hạn gần bằng năm đầu.
+
+| Nhà đăng ký | Năm đầu, VND | Gia hạn, VND | 3 năm, VND |
+| --- | --- | --- | --- |
+| BKNS | 450.000 | 450.000 | 1.350.000 |
+| Nhân Hòa | 450.000 | 460.000 | 1.370.000 |
+| Mắt Bão | 558.000 | 458.000 | 1.474.000 |
+
+Cá nhân đăng ký bằng CCCD (căn cước công dân). Họ tên và địa chỉ phải khớp CCCD, sai thì tên
+miền bị tạm ngừng. DNS đặt ở Cloudflare chế độ DNS-only, rồi thêm tên miền vào Vercel.
+zhesen.app ở Cloudflare Registrar là tuỳ chọn, 8,20 USD năm đầu và 14,20 USD gia hạn.
+
+Xem lại khi mở rộng ra ngoài Việt Nam.
