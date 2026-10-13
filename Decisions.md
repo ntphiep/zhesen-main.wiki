@@ -175,9 +175,9 @@ EC2 Savings Plan chỉ hợp khi owner chấp nhận cam kết 12 tháng. Khi b�
 backend còn ở EC2, hoặc tự chạy `next start` nếu backend đã sang VPS. Rời AWS phải viết lại
 phần admin, gồm 9 file và 1.642 dòng gọi AWS.
 
-Next.js 16.3.5 đang dùng dính lỗ hổng critical GHSA-vcvr-r3jv-pc5j, chạy code từ xa qua class
-`ImageResponse` của `next/og`, và 6 lỗ hổng khác. Bản 16.3.8 sửa cả 7 và là bản thấp nhất mà
-OpenNext, adapter chạy Next.js trên Workers, nhận.
+Next.js đã lên 16.3.8 ngày 2026-10-14, sửa lỗ hổng critical chạy code từ xa qua class
+`ImageResponse` của `next/og` và 6 lỗ hổng khác. 16.3.8 cũng là bản thấp nhất mà OpenNext,
+adapter chạy Next.js trên Workers, nhận.
 
 Xem lại khi owner đọc trang Billing, Credits của AWS, 6 tuần trước ngày credit hết, hoặc khi bắt
 đầu bán.

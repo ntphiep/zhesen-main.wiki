@@ -23,7 +23,7 @@ Tác động Cao là ảnh hưởng trực tiếp tới lượt vào từ Google
 | 13 | JSON-LD (dữ liệu có cấu trúc) BreadcrumbList; ảnh Open Graph riêng cho từng từ | Thấp tới Trung bình | Thấp tới Trung bình | Đang làm | [Google](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) |
 | 14 | TOEIC theo chủ đề và theo part thành URL riêng | Trung bình | Trung bình | [#93](https://github.com/ntphiep/zhesen-main/issues/93) | Google autocomplete |
 | 15 | Streak freeze (giữ chuỗi khi nghỉ một ngày), mục tiêu ngày | Trung bình | Trung bình | Đang làm | [Duolingo](https://blog.duolingo.com/how-duolingo-streak-builds-habit/) |
-| 16 | Gom deploy production còn 1 lần mỗi ngày, chặn crawler huấn luyện AI bằng ruleset AI Bots, đọc trang Usage của Vercel trước khi nộp sitemap | Cao | Thấp | Chưa làm | nghiên cứu 2026-10-13, `1-cloudflare.md` mục Giới hạn của Vercel Hobby |
+| 16 | Mỗi commit chỉ còn 1 deploy production (trước đó GitHub integration của Vercel deploy thêm 1 lần), robots.txt chặn crawler huấn luyện AI và crawler công cụ SEO. Còn mở: gom deploy theo ngày, ruleset AI Bots trên dashboard | Cao | Thấp | Đang làm | `vercel.json`, `app/robots.ts`; mail Vercel ngày 2026-10-13: ISR Writes 300%, Fast Origin Transfer 100%, Fluid Active CPU 100% của Hobby |
 | 17 | Index theo tầng chất lượng: bỏ khỏi sitemap cụm số nhiều trùng số ít, tên riêng không có cấp độ, entry chỉ có nghĩa trỏ hoặc dịch máy; tầng tốt nhất tách file sitemap riêng | Cao | Trung bình | Chưa làm | nghiên cứu 2026-10-13, `3-seo.md`; [Google](https://developers.google.com/search/docs/essentials/spam-policies) |
 | 18 | Trang chiều Việt sang ngoại ngữ cho cụm "con mèo tiếng anh là gì", thí điểm khoảng 100 từ đã duyệt sau 4 tuần có dữ liệu Search Console | Cao | Cao | Chưa làm | nghiên cứu 2026-10-13, `3-seo.md`; Google Trends |
 
@@ -67,6 +67,19 @@ Vercel Web Analytics và Speed Insights đã gắn (`app/layout.tsx:82-83`). Hob
 ### Doanh thu
 
 Chưa thu tiền cho tới khi có 4 nhóm đăng ký theo tuần liên tiếp, mỗi nhóm từ 20 người, và đo được D7. Ủng hộ bằng VietQR ở trang tài khoản làm được ngay, với điều kiện không kèm quyền lợi. Điều khoản của Vercel cho site Hobby xin ủng hộ nhưng cấm mọi hình thức bán, nên bán bất cứ thứ gì cần Vercel Pro hoặc tự host app ([Decisions](Decisions) mục 4). Sản phẩm trả phí đầu tiên là gói đề TOEIC Reading giá 149.000 tới 199.000 VND, mở danh sách chờ có ghi giá trước khi viết đề 2 tới 5. Plus đến sau, trả trước 6 tháng 199.000 VND hoặc 1 năm 299.000 tới 349.000 VND qua payOS hoặc SePay, vì Stripe không hỗ trợ Việt Nam. Nhắc ôn, ôn FSRS, sổ tay và export giữ miễn phí, vì chúng tạo ra việc quay lại.
+
+Giá đối thủ đọc ngày 2026-10-13 xác nhận khoảng giá trên. Không đối thủ nào thu tiền tra từ; tiền nằm ở nội dung theo bộ (đề thi, bài học) và tính năng tốn chi phí vận hành (giọng nói, OCR, dịch).
+
+| Sản phẩm | Giá | Sau paywall | Nguồn |
+| --- | --- | --- | --- |
+| Hanzii | Basic 249.000 tới 499.000 VND, trọn đời 599.000 tới 1.199.000 VND | Bỏ quảng cáo, đồng bộ sổ tay, đề HSK và TOCFL | [App Store](https://apps.apple.com/vn/app/hanzii-t%E1%BB%AB-%C4%91i%E1%BB%83n-trung-vi%E1%BB%87t-ai/id1468400944?l=vi) |
+| MochiMochi | 749.000 tới 1.049.000 VND mỗi năm, giá năm 2021 | Toàn bộ bài học | [Mochi](https://mochidemy.com/blog/nang-cap-mochi-premium/) |
+| Prep | Khoá TOEIC 500.000 tới 2.000.000 VND | Khoá học, phòng thi ảo | [Prep](https://prepedu.com/vi/blog/chi-phi-hoc-toeic-bao-nhieu-tien) |
+| ELSA Speak | Pro 829.000 VND mỗi năm | Luyện phát âm | [ELSA](https://vn.elsaspeak.com/bao-gia-hoc-phi-elsa-speak/) |
+| SpanishDict | 59,99 USD mỗi năm | Dịch giọng nói và ảnh, luyện nói, bỏ quảng cáo | [SpanishDict](https://help.spanishdict.com/article/171-premium-pricing-options) |
+| Pleco | Mua một lần, 24,99 tới 49,99 USD | OCR, flashcard, từ điển thêm | [Pleco](https://store.pleco.com/products.php) |
+
+payOS nhận cá nhân đăng ký bằng CCCD, tiền chuyển thẳng vào tài khoản ngân hàng ([payOS](https://payos.vn/thu-ho/)). payOS và SePay nhận chuyển khoản QR từng lần, không thu định kỳ tự động, nên gói Plus do Zhesen tự cộng hạn (suy luận). Paddle và Lemon Squeezy thu 5% cộng 0,50 USD mỗi giao dịch và tự nộp thuế cho người mua; chưa xác minh hai cổng này nhận cá nhân tại Việt Nam.
 
 Quảng cáo hiển thị bị loại. RPM, tức doanh thu mỗi 1.000 lượt xem, khoảng 0,27 USD, nên cần 74.074 lượt xem mỗi tháng chỉ để trả Vercel Pro. Quảng cáo còn làm chậm trang và phá bảng màu đã chốt. AllSet Learning cấm site có quảng cáo dùng nội dung Chinese Grammar Wiki của họ; repo hiện không nạp nội dung đó (`supabase/migrations/0020_grammar_points.sql:8-11`).
 

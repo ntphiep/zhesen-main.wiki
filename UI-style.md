@@ -29,6 +29,7 @@ Mọi trang của Zhesen đã dùng style này. Tính năng mới cũng dùng st
 | Mọi tính năng mới theo style này: "sau này có dev feature/function mới thì cũng cứ áp dụng theo design style có sẵn là được" | Owner, 2026-09-30 |
 | Dùng đa dạng dải xanh, không chỉ 2 màu: "palette có khá nhiều màu xanh mà, sử dụng đa dạng lên". Hai đoạn chữ khác vai trò đặt cạnh nhau, như câu ví dụ và câu dịch, phải phân biệt được ngay | Owner, 2026-09-30 |
 | Copy tiếng Việt theo `.claude/rules/copy.md`: không "bạn", không "Hãy", dùng từ trong glossary | Owner, issue #68 |
+| Không placeholder bịa như `ban@vidu.com`, không câu dịch word-for-word từ tiếng Anh như "phiên ôn", "lượt giữ chuỗi" | Owner, 2026-10-13 |
 
 ## Màu
 
@@ -91,7 +92,9 @@ Cỡ chữ theo tỉ lệ 1.333: 12, 16, 21, 28, 37.5, 50, 66.6 px. Tiêu đề 
 
 Mọi trang và header dùng chung một độ rộng `--container-page` và class `mx-auto max-w-page px-6`, để mép trái phải thẳng hàng. Ở 390 px lề hai bên là 16 tới 24 px và không có thanh cuộn ngang. Chiều cao header nằm ở biến `--header-h`: 64 px trên màn rộng, 96 px dưới 640 px. Anchor `#id` phải hiện dưới header.
 
-Header gồm logo 3 vạch, 4 link Dịch, Lý thuyết, Luyện tập, Sổ tay và góc tài khoản. Footer gồm logo, 1 câu giới thiệu, nhóm Học, nhóm Tài khoản và dòng ©. Cả hai là `components/layout/SiteHeader.tsx` và `components/layout/SiteFooter.tsx`.
+Header gồm logo, 4 link Dịch, Lý thuyết, Luyện tập, Sổ tay và góc tài khoản. Góc tài khoản chỉ hiện chữ cái đầu trong vòng tròn, email nằm ở tooltip và trang `/account`. Footer gồm logo, nhóm Học, nhóm Tài khoản và dòng ©. Cả hai là `components/layout/SiteHeader.tsx` và `components/layout/SiteFooter.tsx`.
+
+Logo là chữ Z ghép từ 3 vạch, mỗi vạch màu một thứ tiếng: `--sea-700` tiếng Anh, `--sea-600` tiếng Trung, `--sea-300` tiếng Tây Ban Nha. Owner chọn ngày 2026-10-14. Ở theme tối vạch trên dùng `--zs-ink` để không chìm vào nền. Cùng một hình nằm ở `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, các icon trong `public/` và ảnh chia sẻ của từng từ.
 
 Trang có nhiều bố cục thì dùng chung component `LayoutPicker` (`components/ui/LayoutPicker.tsx`), như trang chi tiết từ và homepage. Lựa chọn nhớ theo trình duyệt. Script chạy trước khi vẽ trang đặt lựa chọn lên thẻ `<html>`, nên trang không nháy sang bố cục khác lúc tải.
 
