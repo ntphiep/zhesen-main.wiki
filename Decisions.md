@@ -187,9 +187,7 @@ Xem lại khi owner đọc trang Billing, Credits của AWS, 6 tuần trước n
 Chốt ngày 2026-10-13 (issue #89). Chi tiết và các bước nối vào Vercel nằm ở file
 `2-ten-mien.md` trong cùng folder.
 
-Owner đăng ký zhesen.net tại Mắt Bão ngày 2026-10-13, hạn tới 2027-10-13. zhesen.com đã có chủ
-tới 2027-03-10. So với zhesen.vn, tên `.net` rẻ hơn và không cần hồ sơ khớp CCCD (căn cước công
-dân), nhưng không mang tín hiệu quốc gia Việt Nam cho Google.
+Owner đăng ký zhesen.net tại Mắt Bão ngày 2026-10-13, hạn tới 2027-10-13.
 
 zhesen.net là tên chính và www.zhesen.net chuyển 308 về nó; cả 2 tên đã gắn vào project Vercel.
 DNS đặt ở Cloudflare chế độ DNS-only. Khi zhesen.net chạy HTTPS, zhesen-main.vercel.app chuyển 308

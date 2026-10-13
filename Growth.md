@@ -1,6 +1,6 @@
 # Growth
 
-Hướng tăng trưởng của Zhesen: SEO (tối ưu để trang hiện trên Google), FTUE (first-time user experience, từ lần vào đầu tiên tới lần ôn đầu tiên), kênh thu hút, giữ chân, analytics (đo lượt vào), doanh thu, so với đối thủ. Production đo ngày 2026-10-04 bằng [`scripts/growth-probe.sh`](scripts/growth-probe.sh). Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2). Nghiên cứu ngày 2026-10-13 về tên miền, SEO, kiếm tiền và Cloudflare nằm ở folder `~/W/zhesen-docs/2026-10-research/` trên máy của owner, kèm script và số liệu gốc.
+Hướng tăng trưởng của Zhesen: SEO (tối ưu để trang hiện trên Google), FTUE (first-time user experience, từ lần vào đầu tiên tới lần ôn đầu tiên), kênh thu hút, giữ chân, analytics (đo lượt vào), doanh thu, so với đối thủ. Production đo ngày 2026-10-04 bằng [`scripts/growth-probe.sh`](scripts/growth-probe.sh). Việc còn lại nằm ở [bảng ZHESEN](https://github.com/users/ntphiep/projects/2). Nghiên cứu ngày 2026-10-13 về SEO, kiếm tiền và Cloudflare, cùng các bước nối zhesen.net vào site, nằm ở folder `~/W/zhesen-docs/2026-10-research/` trên máy của owner, kèm script và số liệu gốc.
 
 ## Khuyến nghị xếp hạng
 
