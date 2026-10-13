@@ -193,4 +193,7 @@ zhesen.net là tên chính, chạy HTTPS trên Vercel từ 2026-10-13. DNS đặ
 DNS-only. www.zhesen.net và zhesen-main.vercel.app chuyển 308 về zhesen.net, trừ đường dẫn `/api`
 của tên cũ mà SNS alert và script revalidate còn gọi (commit `7050fbc`).
 
+Owner mua thêm zhesen.xyz, zhesen.cloud và zhesen.io.vn cùng ngày. Cả 3 không có nội dung riêng: DNS đặt ở
+Cloudflare và Vercel chuyển 308 mọi host của chúng về zhesen.net.
+
 Xem lại khi mở rộng ra ngoài Việt Nam, hoặc trước hạn gia hạn 2027-10-13.
