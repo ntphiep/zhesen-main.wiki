@@ -12,7 +12,7 @@ người dùng vừa tra hoặc vừa lưu. Lưu từ vào wordlist; ôn lại t
 11 mode. Trợ lý AI chỉ mở cho tài khoản email và mật khẩu, gọi model qua 9router, một model
 router chạy trên EC2, và tách riêng khỏi Azure Translator.
 
-Chạy tại <https://zhesen-main.vercel.app>. Function và database cùng đặt ở Seoul. Mỗi lần push
+Chạy tại <https://zhesen.net>. Function và database cùng đặt ở Seoul. Mỗi lần push
 lên nhánh `master` là một bản deploy mới.
 
 | Dữ liệu | Số lượng |

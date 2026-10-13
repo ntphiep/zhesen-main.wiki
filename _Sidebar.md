@@ -13,4 +13,4 @@
 
 - [Bảng ZHESEN](https://github.com/users/ntphiep/projects/2)
 - [Issue](https://github.com/ntphiep/zhesen-main/issues)
-- [zhesen-main.vercel.app](https://zhesen-main.vercel.app)
+- [zhesen.net](https://zhesen.net)

@@ -1,7 +1,7 @@
 # Zhesen
 
 Từ điển và sổ tay từ vựng cho người Việt học tiếng Trung, Tây Ban Nha và Anh.
-Chạy tại <https://zhesen-main.vercel.app>.
+Chạy tại <https://zhesen.net>.
 
 | Trang | Trả lời câu hỏi |
 | --- | --- |

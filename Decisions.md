@@ -189,8 +189,8 @@ Chốt ngày 2026-10-13 (issue #89). Chi tiết và các bước nối vào Verc
 
 Owner đăng ký zhesen.net tại Mắt Bão ngày 2026-10-13, hạn tới 2027-10-13.
 
-zhesen.net là tên chính và www.zhesen.net chuyển 308 về nó; cả 2 tên đã gắn vào project Vercel.
-DNS đặt ở Cloudflare chế độ DNS-only. Khi zhesen.net chạy HTTPS, zhesen-main.vercel.app chuyển 308
-về zhesen.net, trừ đường dẫn `/api` mà SNS alert và script revalidate còn gọi.
+zhesen.net là tên chính, chạy HTTPS trên Vercel từ 2026-10-13. DNS đặt ở Cloudflare chế độ
+DNS-only. www.zhesen.net và zhesen-main.vercel.app chuyển 308 về zhesen.net, trừ đường dẫn `/api`
+của tên cũ mà SNS alert và script revalidate còn gọi (commit `7050fbc`).
 
 Xem lại khi mở rộng ra ngoài Việt Nam, hoặc trước hạn gia hạn 2027-10-13.
