@@ -1,6 +1,6 @@
 # Decisions
 
-Có 5 quyết định đã nghiên cứu. Mục 1 tới 3 đã chốt, gồm 2 về hạ tầng và 1 về bố cục trang chi tiết từ; mục 4 về Cloudflare và mục 5 về tên miền chờ owner quyết. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
+Có 5 quyết định đã nghiên cứu. Mục 1 tới 3 và mục 5 đã chốt, gồm 2 về hạ tầng, 1 về bố cục trang chi tiết từ và 1 về tên miền; mục 4 về Cloudflare chờ owner quyết. Mỗi mục ghi kết luận, số đo dẫn tới kết luận đó,
 phần đã làm, và điều kiện phải xem lại.
 
 ---
@@ -184,20 +184,15 @@ Xem lại khi owner đọc trang Billing, Credits của AWS, 6 tuần trước n
 
 ## 5. Tên miền
 
-Nghiên cứu ngày 2026-10-13, đang chờ owner mua tên miền (issue #89). Chi tiết nằm ở file
+Chốt ngày 2026-10-13 (issue #89). Chi tiết và các bước nối vào Vercel nằm ở file
 `2-ten-mien.md` trong cùng folder.
 
-Đăng ký zhesen.vn. Tên này còn trống ngày 2026-10-13 theo VNNIC, còn zhesen.com đã có chủ tới
-2027-03-10. Mua ở nhà đăng ký được VNNIC công nhận, giá gia hạn gần bằng năm đầu.
+Owner đăng ký zhesen.net tại Mắt Bão ngày 2026-10-13, hạn tới 2027-10-13. zhesen.com đã có chủ
+tới 2027-03-10. So với zhesen.vn, tên `.net` rẻ hơn và không cần hồ sơ khớp CCCD (căn cước công
+dân), nhưng không mang tín hiệu quốc gia Việt Nam cho Google.
 
-| Nhà đăng ký | Năm đầu, VND | Gia hạn, VND | 3 năm, VND |
-| --- | --- | --- | --- |
-| BKNS | 450.000 | 450.000 | 1.350.000 |
-| Nhân Hòa | 450.000 | 460.000 | 1.370.000 |
-| Mắt Bão | 558.000 | 458.000 | 1.474.000 |
+zhesen.net là tên chính và www.zhesen.net chuyển 308 về nó; cả 2 tên đã gắn vào project Vercel.
+DNS đặt ở Cloudflare chế độ DNS-only. Khi zhesen.net chạy HTTPS, zhesen-main.vercel.app chuyển 308
+về zhesen.net, trừ đường dẫn `/api` mà SNS alert và script revalidate còn gọi.
 
-Cá nhân đăng ký bằng CCCD (căn cước công dân). Họ tên và địa chỉ phải khớp CCCD, sai thì tên
-miền bị tạm ngừng. DNS đặt ở Cloudflare chế độ DNS-only, rồi thêm tên miền vào Vercel.
-zhesen.app ở Cloudflare Registrar là tuỳ chọn, 8,20 USD năm đầu và 14,20 USD gia hạn.
-
-Xem lại khi mở rộng ra ngoài Việt Nam.
+Xem lại khi mở rộng ra ngoài Việt Nam, hoặc trước hạn gia hạn 2027-10-13.
