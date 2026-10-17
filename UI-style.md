@@ -31,6 +31,7 @@ Mọi trang của Zhesen đã dùng style này. Tính năng mới cũng dùng st
 | Copy tiếng Việt theo `.claude/rules/copy.md`: không "bạn", không "Hãy", dùng từ trong glossary | Owner, issue #68 |
 | Không placeholder bịa như `ban@vidu.com`, không câu dịch word-for-word từ tiếng Anh như "phiên ôn", "lượt giữ chuỗi" | Owner, 2026-10-13 |
 | Logo là chữ Z gấp từ dải băng, xem mục Logo | Owner, 2026-10-17 |
+| Logo đứng thay chữ Z trong tên, chữ "hesen" chuyển màu qua 3 màu logo, header chỉ hiện logo, icon tab không nền | Owner, 2026-10-18 |
 
 ## Màu
 
@@ -82,20 +83,22 @@ Chữ nhỏ trên nền `#0cafd2` hoặc `#0090bf` phải màu đen. Chữ `#023
 
 Logo là chữ Z gấp từ một dải băng, nhạt ở dải trên và đậm dần xuống dải dưới. Owner chọn ngày 2026-10-17 từ các phác thảo tạo bằng AI, sau đó phác thảo được vẽ lại thành vector.
 
-![Logo Zhesen](https://zhesen.net/brand/zhesen-logo.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://zhesen.net/brand/zhesen-logo-dark.png"><img alt="Logo Zhesen" src="https://zhesen.net/brand/zhesen-logo.png"></picture>
 
 | Phần | Theme sáng | Theme tối |
 | --- | --- | --- |
 | Dải trên | `--sea-300` `#45c2db` | `--sea-200` `#8bd6e8` |
 | Dải chéo | `--sea-500` `#0090bf` | `--sea-400` `#0cafd2` |
 | Dải dưới | `--sea-700` `#023c85` | `--sea-600` `#0172b6` |
-| Chữ "Zhesen" | `--sea-700` | Trắng |
+| Chữ "hesen" | Chuyển màu từ trái sang phải qua 3 màu trên | Như theme sáng, dùng 3 màu theme tối |
 
-Hai tam giác bóng màu đen, độ mờ 16% và 26%, cho thấy dải chéo luồn dưới dải trên rồi đè lên dải dưới. Trên web, màu ba dải là token `--zs-logo-1` tới `--zs-logo-3`, và component vẽ logo là `ZMark` (`components/layout/ZMark.tsx`).
+Hai tam giác bóng màu đen, độ mờ 16% và 26%, cho thấy dải chéo luồn dưới dải trên rồi đè lên dải dưới. Trên web, màu ba dải là token `--zs-logo-1` tới `--zs-logo-3`, component vẽ logo là `ZMark` (`components/layout/ZMark.tsx`), và component vẽ cả tên là `BrandMark` (`components/layout/SiteHeader.tsx`).
 
 Luật dùng:
 
-- Chữ "Zhesen" cạnh logo dùng Be Vietnam Pro 800, letter-spacing -0.02em. Logo cao bằng 1.2 lần chiều cao chữ hoa.
+- Logo đứng thay chữ Z trong tên. Phần còn lại "hesen" dùng Be Vietnam Pro 800, letter-spacing -0.02em. Logo cao bằng chiều cao chữ hoa và đứng trên baseline.
+- Header chỉ hiện logo. Khi rê chuột hoặc focus bằng bàn phím vào logo, chữ "hesen" hiện ra bên phải. Footer và ảnh chia sẻ luôn hiện đủ tên.
+- Icon trên tab trình duyệt là logo không nền, đổi sang 3 màu theme tối khi trình duyệt dùng theme tối. Icon app, icon PWA và avatar giữ ô nền trắng, vì launcher tô góc trong suốt thành màu đen.
 - Khoảng trống quanh logo ít nhất bằng bề dày một dải, tức 30% chiều cao logo.
 - Cỡ nhỏ nhất là 16 px. Ở cỡ đó favicon bỏ hai tam giác bóng.
 - Không đổi màu ra ngoài dải xanh, không xoay, không kéo méo, không thêm viền hay bóng đổ.
@@ -105,8 +108,8 @@ Bộ file nằm ở `public/brand/`, tải tại `https://zhesen.net/brand/<tên
 
 | File | Dùng cho |
 | --- | --- |
-| `zhesen-logo.svg`, `zhesen-logo.png` | Logo kèm chữ, nền sáng |
-| `zhesen-logo-dark.svg`, `zhesen-logo-dark.png` | Logo kèm chữ, nền tối |
+| `zhesen-logo.svg`, `zhesen-logo.png` | Cả tên, logo thay chữ Z, nền sáng |
+| `zhesen-logo-dark.svg`, `zhesen-logo-dark.png` | Cả tên, logo thay chữ Z, nền tối |
 | `zhesen-mark.svg`, `zhesen-mark.png` | Chỉ hình chữ Z, nền sáng |
 | `zhesen-mark-dark.svg` | Chỉ hình chữ Z, nền tối |
 | `zhesen-mark-mono.svg` | Một màu `--sea-700`, cho bản in một màu |
