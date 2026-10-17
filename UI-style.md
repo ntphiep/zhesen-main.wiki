@@ -30,6 +30,7 @@ Mọi trang của Zhesen đã dùng style này. Tính năng mới cũng dùng st
 | Dùng đa dạng dải xanh, không chỉ 2 màu: "palette có khá nhiều màu xanh mà, sử dụng đa dạng lên". Hai đoạn chữ khác vai trò đặt cạnh nhau, như câu ví dụ và câu dịch, phải phân biệt được ngay | Owner, 2026-09-30 |
 | Copy tiếng Việt theo `.claude/rules/copy.md`: không "bạn", không "Hãy", dùng từ trong glossary | Owner, issue #68 |
 | Không placeholder bịa như `ban@vidu.com`, không câu dịch word-for-word từ tiếng Anh như "phiên ôn", "lượt giữ chuỗi" | Owner, 2026-10-13 |
+| Logo là chữ Z gấp từ dải băng, xem mục Logo | Owner, 2026-10-17 |
 
 ## Màu
 
@@ -77,6 +78,44 @@ Rule `:focus-visible` chỉ thêm outline, không đổi `border-radius`, để 
 
 Chữ nhỏ trên nền `#0cafd2` hoặc `#0090bf` phải màu đen. Chữ `#023c85` trên hai nền này dưới mức tương phản 4.5:1. Biến `--ink` của repo vẫn là đen, vì chữ độ mờ 55% bằng `#023c85` chỉ còn khoảng 3.2:1 và test tương phản `test/text-contrast.test.ts` sẽ fail.
 
+## Logo
+
+Logo là chữ Z gấp từ một dải băng, nhạt ở dải trên và đậm dần xuống dải dưới. Owner chọn ngày 2026-10-17 từ các phác thảo tạo bằng AI, sau đó phác thảo được vẽ lại thành vector.
+
+![Logo Zhesen](https://zhesen.net/brand/zhesen-logo.png)
+
+| Phần | Theme sáng | Theme tối |
+| --- | --- | --- |
+| Dải trên | `--sea-300` `#45c2db` | `--sea-200` `#8bd6e8` |
+| Dải chéo | `--sea-500` `#0090bf` | `--sea-400` `#0cafd2` |
+| Dải dưới | `--sea-700` `#023c85` | `--sea-600` `#0172b6` |
+| Chữ "Zhesen" | `--sea-700` | Trắng |
+
+Hai tam giác bóng màu đen, độ mờ 16% và 26%, cho thấy dải chéo luồn dưới dải trên rồi đè lên dải dưới. Trên web, màu ba dải là token `--zs-logo-1` tới `--zs-logo-3`, và component vẽ logo là `ZMark` (`components/layout/ZMark.tsx`).
+
+Luật dùng:
+
+- Chữ "Zhesen" cạnh logo dùng Be Vietnam Pro 800, letter-spacing -0.02em. Logo cao bằng 1.2 lần chiều cao chữ hoa.
+- Khoảng trống quanh logo ít nhất bằng bề dày một dải, tức 30% chiều cao logo.
+- Cỡ nhỏ nhất là 16 px. Ở cỡ đó favicon bỏ hai tam giác bóng.
+- Không đổi màu ra ngoài dải xanh, không xoay, không kéo méo, không thêm viền hay bóng đổ.
+- Trên nền tối hoặc nền ảnh thì dùng bản tối. In một màu thì dùng bản mono.
+
+Bộ file nằm ở `public/brand/`, tải tại `https://zhesen.net/brand/<tên file>`:
+
+| File | Dùng cho |
+| --- | --- |
+| `zhesen-logo.svg`, `zhesen-logo.png` | Logo kèm chữ, nền sáng |
+| `zhesen-logo-dark.svg`, `zhesen-logo-dark.png` | Logo kèm chữ, nền tối |
+| `zhesen-mark.svg`, `zhesen-mark.png` | Chỉ hình chữ Z, nền sáng |
+| `zhesen-mark-dark.svg` | Chỉ hình chữ Z, nền tối |
+| `zhesen-mark-mono.svg` | Một màu `--sea-700`, cho bản in một màu |
+| `zhesen-icon.png` | Ô vuông nền trắng 1024 px, cho avatar mạng xã hội |
+
+Trên site, logo nằm ở `app/icon.svg`, `app/favicon.ico` (16, 32 và 48 px), `app/apple-icon.png` (180 px) và 3 icon PWA trong `public/`. Icon maskable giữ logo trong vòng tròn an toàn 80% của Android. Mọi trang có ảnh chia sẻ chung `app/opengraph-image.tsx`, riêng trang chi tiết từ có ảnh chia sẻ của từng từ.
+
+Script [`scripts/brand-build.js`](scripts/brand-build.js) tạo lại mọi file trên từ một bộ toạ độ. Chạy ở gốc repo: `npm i --no-save opentype.js@1.3.4`, rồi `node <wiki>/scripts/brand-build.js`.
+
 ## Chữ
 
 | Font | Dùng cho | Khai báo |
@@ -93,8 +132,6 @@ Cỡ chữ theo tỉ lệ 1.333: 12, 16, 21, 28, 37.5, 50, 66.6 px. Tiêu đề 
 Mọi trang và header dùng chung một độ rộng `--container-page` và class `mx-auto max-w-page px-6`, để mép trái phải thẳng hàng. Ở 390 px lề hai bên là 16 tới 24 px và không có thanh cuộn ngang. Chiều cao header nằm ở biến `--header-h`: 64 px trên màn rộng, 96 px dưới 640 px. Anchor `#id` phải hiện dưới header.
 
 Header gồm logo, 4 link Dịch, Lý thuyết, Luyện tập, Sổ tay và góc tài khoản. Góc tài khoản chỉ hiện chữ cái đầu trong vòng tròn, email nằm ở tooltip và trang `/account`. Footer gồm logo, nhóm Học, nhóm Tài khoản và dòng ©. Cả hai là `components/layout/SiteHeader.tsx` và `components/layout/SiteFooter.tsx`.
-
-Logo là chữ Z ghép từ 3 vạch, mỗi vạch màu một thứ tiếng: `--sea-700` tiếng Anh, `--sea-600` tiếng Trung, `--sea-300` tiếng Tây Ban Nha. Owner chọn ngày 2026-10-14. Ở theme tối vạch trên dùng `--zs-ink` để không chìm vào nền. Cùng một hình nằm ở `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, các icon trong `public/` và ảnh chia sẻ của từng từ.
 
 Trang có nhiều bố cục thì dùng chung component `LayoutPicker` (`components/ui/LayoutPicker.tsx`), như trang chi tiết từ và homepage. Lựa chọn nhớ theo trình duyệt. Script chạy trước khi vẽ trang đặt lựa chọn lên thẻ `<html>`, nên trang không nháy sang bố cục khác lúc tải.
 
