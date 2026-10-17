@@ -30,7 +30,8 @@ const mono = (fill) => poly('top', fill) + poly('mid', fill) + poly('bot', fill)
 const svg = (vb, body, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${w ? ` width="${w}" height="${h}"` : ''}>${body}</svg>\n`
 const place = (body, s) => `<g transform="translate(32 32) scale(${s}) translate(-22 -24)">${body}</g>`
 // The tab icon is the bare mark, square, and steps to the dark fills on a dark browser theme.
-const BARE = '-2 0 48 48'
+// The mark fills 14 of 16 px, the inset Google's and GitHub's tab icons keep.
+const BARE = '-5.5 -3.5 55 55'
 const darkTab = `<style>@media (prefers-color-scheme:dark){.a{fill:${DARK.top}}.b{fill:${DARK.mid}}.c{fill:${DARK.bot}}}</style>`
 // App and avatar icons keep a white tile: launchers and social sites fill a transparent corner with black.
 const tile = () => `<rect width="64" height="64" rx="14" fill="#fff"/>` + place(mark(), 0.95)
